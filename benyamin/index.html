@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benyamin Sagranichne — Software Developer &amp; Builder</title>
+  <meta name="description" content="Portfolio de Benyamin Sagranichne, backend developer en Buenos Aires: APIs, automatizaciones, robótica (LAIKA · Unitree GO2) y productos digitales.">
+  <meta name="theme-color" content="#171716">
+  <link rel="icon" href="imagenes/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<!--
+  CÓMO EDITAR ESTE ARCHIVO
+  · Cada <section> es una pantalla (01 a 07).
+  · Para cambiar un texto, cambialo acá. Si el elemento tiene data-en="...",
+    ese es el mismo texto en inglés (lo usa el botón ES / EN).
+  · Las posiciones y tamaños están en estilos.css (buscá la clase del elemento).
+  · Las fotos van en imagenes/ y el CV en documentos/.
+  · Los proyectos y sus fichas ampliadas están en la pantalla 05.
+-->
+
+<body data-tema="oscuro">
+  <a class="saltar-al-contenido" href="#inicio" data-en="Skip to content">Saltar al contenido</a>
+
+  <!-- ===================================================================
+       BARRAS FIJAS: arriba (idioma, ubicación, consola) y abajo (navegación)
+       Cambian de color solas según la pantalla que se está viendo.
+       =================================================================== -->
+  <div class="capa-barras">
+
+    <header class="barra-superior">
+      <div class="barra-superior__izquierda">
+        <div class="pastilla idioma" role="group" aria-label="Idioma" data-en-aria="Language">
+          <span class="idioma__marca" aria-hidden="true"></span>
+          <button type="button" class="idioma__opcion idioma__opcion--es" data-idioma="es" aria-pressed="true" lang="es" aria-label="Español"><span>ES</span></button>
+          <button type="button" class="idioma__opcion idioma__opcion--en" data-idioma="en" aria-pressed="false" lang="en" aria-label="English"><span>EN</span></button>
+        </div>
+        <div class="pastilla ubicacion">
+          <span class="ubicacion__punto" aria-hidden="true"></span>
+          <span class="ubicacion__texto">Buenos Aires, Argentina</span>
+        </div>
+      </div>
+      <button type="button" class="pastilla atajo-terminal" data-abrir-consola aria-keyshortcuts="Meta+K Control+K">
+        <span class="atajo-terminal__texto" data-en="&gt;_ Press [⌘K] Terminal">&gt;_ Presioná [⌘K] Terminal</span>
+      </button>
+    </header>
+
+    <nav class="barra-inferior" aria-label="Secciones" data-en-aria="Sections">
+      <div class="barra-inferior__izquierda">
+        <p class="contador"><span data-contador>01</span> / <span data-total>07</span></p>
+        <p class="enlaces">
+          <a href="#inicio" data-ir-a="inicio" data-en="Home">Inicio</a><span class="enlaces__punto" aria-hidden="true">·</span><a href="#sobre-mi" data-ir-a="sobre-mi">About</a><span class="enlaces__punto" aria-hidden="true">·</span><a href="#liderazgo" data-ir-a="liderazgo" data-en="Leadership &amp; ORT">Liderazgo &amp; ORT</a><span class="enlaces__punto" aria-hidden="true">·</span><a href="#proyecto-laika" data-abrir-proyecto="laika">LAIKA</a><span class="enlaces__punto" aria-hidden="true">·</span><a href="#proyectos" data-ir-a="proyectos" data-en="Projects">Proyectos</a><span class="enlaces__punto" aria-hidden="true">·</span><a href="#contacto" data-ir-a="contacto" data-en="Contact">Contacto</a>
+        </p>
+      </div>
+
+      <div class="dock">
+        <a class="dock__boton dock__boton--inicio" href="#inicio" data-ir-a="inicio" aria-label="Inicio" data-en-aria="Home"><span class="dock__glifo dock__glifo--simbolo" aria-hidden="true">⌂</span></a>
+        <a class="dock__boton dock__boton--sobre-mi" href="#sobre-mi" data-ir-a="sobre-mi" aria-label="Sobre mí" data-en-aria="About"><span class="dock__glifo" aria-hidden="true">ID</span></a>
+        <a class="dock__boton dock__boton--liderazgo" href="#liderazgo" data-ir-a="liderazgo" aria-label="Liderazgo &amp; ORT" data-en-aria="Leadership &amp; ORT"><span class="dock__glifo dock__glifo--simbolo" aria-hidden="true">★</span></a>
+        <a class="dock__boton dock__boton--proyectos" href="#proyectos" data-ir-a="proyectos" aria-label="Proyectos" data-en-aria="Projects"><span class="dock__glifo" aria-hidden="true">&lt;/&gt;</span></a>
+        <a class="dock__boton dock__boton--terminal" href="#terminal" data-ir-a="terminal" aria-label="Terminal"><span class="dock__glifo" aria-hidden="true">&gt;_</span></a>
+        <span class="dock__separador" aria-hidden="true"></span>
+        <a class="dock__boton dock__boton--contacto" href="#contacto" data-ir-a="contacto" aria-label="Contacto" data-en-aria="Contact"><span class="dock__glifo dock__glifo--simbolo" aria-hidden="true">✉&#xFE0E;</span></a>
+        <a class="dock__boton dock__boton--github" href="https://github.com/Bensagra" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span class="dock__glifo" aria-hidden="true">GH</span></a>
+      </div>
+
+      <p class="pista" data-en="← → Navigate with arrows">← → Navegar con flechas</p>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ===================================================================
+         01 · INICIO
+         =================================================================== -->
+    <section class="seccion" id="inicio" data-tema="oscuro" aria-labelledby="titulo-inicio">
+      <div class="lienzo">
+        <div class="inicio__brillo" aria-hidden="true" data-brillo></div>
+
+        <p class="antetitulo inicio__antetitulo en-lienzo">01 — SOFTWARE DEVELOPER &amp; BUILDER</p>
+        <h1 class="inicio__nombre" id="titulo-inicio">
+          <span class="inicio__nombre-linea inicio__nombre-linea--1 en-lienzo">Benyamin</span>
+          <span class="inicio__nombre-linea inicio__nombre-linea--2 en-lienzo">Sagranichne</span>
+        </h1>
+
+        <div class="tarjeta tarjeta--punteada inicio__bajada en-lienzo">
+          <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="18.67"/></svg>
+          <p class="texto-etiqueta en-lienzo" data-en="[ OPEN TO OPPORTUNITIES ]">[ DISPONIBLE PARA OPORTUNIDADES ]</p>
+          <p class="texto-cuerpo en-lienzo" data-en="Backend developer in Buenos Aires. I design APIs, automations and digital experiences end to end, and I lead LAIKA, a Unitree GO2 robot that connects software, data and the real world.">Backend developer en Buenos Aires. Diseño APIs, automatizaciones y experiencias digitales de punta a punta, y lidero LAIKA, un robot Unitree GO2 que conecta software, datos y mundo real.</p>
+        </div>
+
+        <a class="boton boton--rojo inicio__boton-proyectos en-lienzo" href="#proyectos" data-ir-a="proyectos"><span data-en="See Projects →">Ver Proyectos →</span></a>
+        <button type="button" class="boton boton--oscuro inicio__boton-terminal en-lienzo" data-abrir-consola><span data-en="Open Terminal CLI">Abrir Terminal CLI</span></button>
+
+        <img class="inicio__foto en-lienzo" src="imagenes/retrato-recortado.png" alt="Benyamin Sagranichne" width="641" height="872">
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         02 · SOBRE MÍ (biografía, stack y "código")
+         =================================================================== -->
+    <section class="seccion" id="sobre-mi" data-tema="claro" aria-labelledby="titulo-sobre-mi">
+      <div class="lienzo">
+        <p class="antetitulo sobre-mi__antetitulo en-lienzo" data-en="02 — ABOUT ME">02 — SOBRE MÍ</p>
+        <h2 class="sobre-mi__titulo" id="titulo-sobre-mi">
+          <span class="sobre-mi__titulo-linea sobre-mi__titulo-linea--1 en-lienzo" data-en="From logic">De la lógica</span>
+          <span class="sobre-mi__titulo-linea sobre-mi__titulo-linea--2 en-lienzo" data-en="to building products.">a construir productos.</span>
+        </h2>
+
+        <div class="tarjeta tarjeta--punteada sobre-mi__biografia en-lienzo">
+          <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="21.33"/></svg>
+          <p class="texto-etiqueta en-lienzo" data-en="[ BIO &amp; FOCUS ]">[ BIOGRAFÍA &amp; ENFOQUE ]</p>
+          <p class="texto-cuerpo en-lienzo" data-en="I’m a developer in training with a focus on backend, automation and digital products. I like to understand the whole problem, design a clear solution and take it to a version people can actually use. Coordinating people and speaking in public —Model UN, a TEDEd talk, guiding at the Anne Frank Museum— helps me explain decisions and work as a team.">Soy developer en formación con foco en backend, automatización y productos digitales. Me gusta entender el problema completo, diseñar una solución clara y llevarla hasta una versión que se pueda usar. Coordinar personas y hablar en público —Modelos ONU, una charla TedEd, guía en el Museo Ana Frank— me ayuda a explicar decisiones y a trabajar en equipo.</p>
+        </div>
+
+        <h3 class="sobre-mi__stack-titulo en-lienzo" data-en="Stack &amp; Tools:">Stack &amp; Herramientas:</h3>
+        <ul class="stack en-lienzo" role="list">
+          <li class="stack__chip">Node.js</li>
+          <li class="stack__chip">TypeScript</li>
+          <li class="stack__chip">Python</li>
+          <li class="stack__chip">Prisma</li>
+          <li class="stack__chip">Supabase</li>
+          <li class="stack__chip">React / Expo</li>
+        </ul>
+
+        <figure class="ventana ventana--codigo sobre-mi__codigo en-lienzo" aria-label="benyamin.config.ts">
+          <div class="ventana__barra" aria-hidden="true">
+            <span class="ventana__punto ventana__punto--rojo"></span>
+            <span class="ventana__punto ventana__punto--amarillo"></span>
+            <span class="ventana__punto ventana__punto--verde"></span>
+            <span class="ventana__titulo">benyamin.config.ts</span>
+          </div>
+          <pre class="codigo"><code><span class="codigo__linea codigo__linea--1"><span class="sintaxis-palabra">const</span> <span class="sintaxis-nombre">benyamin</span> <span class="sintaxis-palabra">= {</span></span>
+<span class="codigo__linea codigo__linea--2"><span class="sintaxis-propiedad">rol: </span><span class="sintaxis-texto">"Backend Developer"</span><span class="sintaxis-propiedad">,</span></span>
+<span class="codigo__linea codigo__linea--3"><span class="sintaxis-propiedad">construyo: </span><span class="sintaxis-texto" data-en="&quot;APIs, apps &amp; automations&quot;">"APIs, apps y automatizaciones"</span><span class="sintaxis-propiedad">,</span></span>
+<span class="codigo__linea codigo__linea--4"><span class="sintaxis-propiedad">proyectoActual: </span><span class="sintaxis-texto">"LAIKA"</span><span class="sintaxis-propiedad">,</span></span>
+<span class="codigo__linea codigo__linea--5"><span class="sintaxis-propiedad">formacion: </span><span class="sintaxis-texto">"ORT Argentina"</span><span class="sintaxis-propiedad">,</span></span>
+<span class="codigo__linea codigo__linea--6"><span class="sintaxis-propiedad">intereses: [</span></span>
+<span class="codigo__linea codigo__linea--7"><span class="sintaxis-texto" data-en="&quot;Backend &amp; data&quot;,">"Backend &amp; datos",</span></span>
+<span class="codigo__linea codigo__linea--8"><span class="sintaxis-texto" data-en="&quot;Robotics &amp; computer vision&quot;,">"Robótica &amp; visión por computadora",</span></span>
+<span class="codigo__linea codigo__linea--9"><span class="sintaxis-texto" data-en="&quot;Leading teams&quot;">"Liderar equipos"</span></span>
+<span class="codigo__linea codigo__linea--10"><span class="sintaxis-propiedad">],</span></span>
+<span class="codigo__linea codigo__linea--11"><span class="sintaxis-funcion">mindset: </span><span class="sintaxis-flecha">() =&gt;</span><span class="sintaxis-texto" data-en="&quot;I choose the tech for the problem&quot;">"Elijo la tecnología por el problema"</span></span>
+<span class="codigo__linea codigo__linea--12"><span class="sintaxis-nombre">};</span></span></code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03 · LIDERAZGO & ORT
+         =================================================================== -->
+    <section class="seccion" id="liderazgo" data-tema="claro" aria-labelledby="titulo-liderazgo">
+      <div class="lienzo">
+        <p class="antetitulo liderazgo__antetitulo en-lienzo" data-en="03 — EXPERIENCE &amp; LEADERSHIP">03 — EXPERIENCIA &amp; LIDERAZGO</p>
+        <h2 class="liderazgo__titulo en-lienzo" id="titulo-liderazgo">ORT · <span data-en="Leadership">Liderazgo</span> · LAIKA</h2>
+
+        <div class="liderazgo__columna">
+          <div class="tarjeta tarjeta--punteada liderazgo__texto en-lienzo">
+            <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="21.33"/></svg>
+            <p class="texto-etiqueta en-lienzo" data-en="[ LEADERSHIP &amp; MY PATH AT ORT ]">[ LIDERAZGO &amp; RECORRIDO EN ORT ]</p>
+            <p class="texto-cuerpo en-lienzo" data-en="At ORT Belgrano (Technology, Information &amp; Communication, 2022–2026) I lead LAIKA, our Unitree GO2 robot. Coordinating people and speaking in public are part of how I work: I learned it at Model UN, as president of BBYO and guiding visitors at the Anne Frank Museum.">En ORT Belgrano (Tecnología, Información y Comunicación, 2022–2026) lidero LAIKA, nuestro robot Unitree GO2. Coordinar personas y hablar en público son parte de cómo trabajo: lo aprendí en Modelos ONU, como presidente de BBYO y guiando visitas en el Museo Ana Frank.</p>
+          </div>
+
+          <!-- FOTOS PENDIENTES: guardalas en imagenes/ y reemplazá cada <li> por
+               <li class="foto-pendiente foto-pendiente--1 en-lienzo"><img src="imagenes/equipo.jpg" alt="El equipo de LAIKA"></li> -->
+          <ul class="liderazgo__fotos" role="list">
+            <li class="tarjeta tarjeta--punteada foto-pendiente foto-pendiente--1 en-lienzo">
+              <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="18.67"/></svg>
+              <span class="en-lienzo" data-en="[ Team Photo 1 ]">[ Foto Equipo 1 ]</span>
+            </li>
+            <li class="tarjeta tarjeta--punteada foto-pendiente foto-pendiente--2 en-lienzo">
+              <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="18.67"/></svg>
+              <span class="en-lienzo" data-en="[ Event Photo 2 ]">[ Foto Evento 2 ]</span>
+            </li>
+            <li class="tarjeta tarjeta--punteada foto-pendiente foto-pendiente--3 en-lienzo">
+              <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="18.67"/></svg>
+              <span class="en-lienzo" data-en="[ ORT Photo 3 ]">[ Foto ORT 3 ]</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hitos (del CV). Para agregar uno, copiá un <li>. -->
+        <div class="tarjeta hitos en-lienzo">
+          <p class="texto-etiqueta hitos__etiqueta en-lienzo" data-en="[ MILESTONES ]">[ HITOS ]</p>
+          <ol class="hitos__lista en-lienzo">
+            <li class="hito"><span class="hito__fecha" data-en="2022 — now">2022 — hoy</span><span class="hito__titulo" data-en="Model UN">Modelos ONU</span><span class="hito__detalle" data-en="Standout delegate">Delegado destacado</span></li>
+            <li class="hito"><span class="hito__fecha">2023 — 25</span><span class="hito__titulo" data-en="Anne Frank Museum">Museo Ana Frank</span><span class="hito__detalle" data-en="Guide · trainings and staff coordination">Guía · capacitaciones y coordinación de staff</span></li>
+            <li class="hito"><span class="hito__fecha">BBYO</span><span class="hito__titulo" data-en="President">Presidente</span><span class="hito__detalle" data-en="Youth leadership">Liderazgo juvenil</span></li>
+            <li class="hito"><span class="hito__fecha">TedEd</span><span class="hito__titulo" data-en="Talk">Charla</span><span class="hito__detalle" data-en="Public speaking">Oratoria frente a público</span></li>
+            <li class="hito"><span class="hito__fecha" data-en="Community">Comunidad</span><span class="hito__titulo">Madrij · Diller Teen Fellows</span><span class="hito__detalle" data-en="Leading groups">Coordinación de grupos</span></li>
+            <li class="hito"><span class="hito__fecha">2022 — 26</span><span class="hito__titulo">ORT Belgrano</span><span class="hito__detalle" data-en="TIC high school · math, CS and biology olympiads">Bachiller en TIC · olimpíadas de matemática, informática y biología</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         04 · LA FRASE (Steve Jobs)
+         =================================================================== -->
+    <section class="seccion" id="frase" data-tema="rojo" aria-labelledby="titulo-frase">
+      <div class="lienzo">
+        <p class="antetitulo frase__antetitulo en-lienzo" data-en="04 — A QUOTE THAT GUIDES ME">04 — UNA FRASE QUE ME GUÍA</p>
+        <svg class="frase__comillas en-lienzo" viewBox="1387.96 352.745 24.34 18.588" aria-hidden="true"><path d="M1387.96 371.333V365.811C1387.96 364.243 1388.27 362.64 1388.88 361.004C1389.5 359.368 1390.31 357.825 1391.31 356.376C1392.32 354.927 1393.41 353.717 1394.59 352.745L1399.39 355.583C1398.44 357.083 1397.65 358.652 1397.04 360.288C1396.44 361.924 1396.14 363.748 1396.14 365.76V371.333H1387.96ZM1400.88 371.333V365.811C1400.88 364.243 1401.18 362.64 1401.8 361.004C1402.41 359.368 1403.22 357.825 1404.22 356.376C1405.23 354.927 1406.32 353.717 1407.5 352.745L1412.3 355.583C1411.35 357.083 1410.57 358.652 1409.95 360.288C1409.36 361.924 1409.06 363.748 1409.06 365.76V371.333H1400.88Z" fill="currentColor"/></svg>
+        <figure class="frase__cita en-lienzo">
+          <blockquote>
+            <p class="frase__texto" id="titulo-frase" data-en="The only way to do great work is to love what you do.">La única manera de hacer un gran trabajo es amar lo que haces.</p>
+          </blockquote>
+          <figcaption class="frase__autor">
+            <span class="frase__nombre">— Steve Jobs</span>
+            <span class="frase__contexto" data-en="Stanford commencement speech, 2005">Discurso en Stanford, 2005</span>
+          </figcaption>
+        </figure>
+        <img class="frase__foto en-lienzo" src="imagenes/steve-jobs.png" alt="Steve Jobs sonriendo con un iPhone en la mano" data-en-alt="Steve Jobs smiling, holding an iPhone" width="820" height="761" loading="lazy">
+        <p class="frase__credito en-lienzo"><span data-en="Photo">Foto</span>: <a href="https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010-CROP.jpg" target="_blank" rel="noopener noreferrer">Matthew Yohe</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> <span data-en="(cropped, B&amp;W)">(recortada, en blanco y negro)</span></p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         05 · PROYECTOS
+         · En la compu se ven 3 tarjetas; las flechas muestran el resto.
+         · Al tocar una tarjeta se abre su ficha completa (ver .proyecto__ficha).
+         · Para agregar un proyecto, copiá un <li> completo y cambiá los textos.
+         · Colores de cabecera: proyecto--rojo, proyecto--oscuro o proyecto--crema.
+         · Fotos de un proyecto: poné <img src="imagenes/proyectos/..."> dentro
+           de su .ficha__fotos. Si no hay fotos se muestran lugares vacíos.
+         =================================================================== -->
+    <section class="seccion" id="proyectos" data-tema="oscuro" aria-labelledby="titulo-proyectos">
+      <div class="lienzo">
+        <div class="proyectos__brillo" aria-hidden="true"></div>
+        <p class="antetitulo proyectos__antetitulo en-lienzo">05 — SELECTED WORK</p>
+        <h2 class="proyectos__titulo en-lienzo" id="titulo-proyectos" data-en="Projects">Proyectos</h2>
+        <p class="proyectos__pista en-lienzo" data-en="Click a card to see the whole project">Tocá una tarjeta para ver el proyecto completo</p>
+        <div class="proyectos__flechas en-lienzo">
+          <button type="button" class="proyectos__flecha" data-proyectos-anterior aria-label="Proyectos anteriores" data-en-aria="Previous projects">←</button>
+          <button type="button" class="proyectos__flecha" data-proyectos-siguiente aria-label="Más proyectos" data-en-aria="More projects">→</button>
+        </div>
+
+        <div class="proyectos__carrusel en-lienzo" data-proyectos-carrusel>
+          <ul class="proyectos__lista" role="list">
+
+            <!-- 1 · LAIKA / GO2 Robotics System -->
+            <li>
+              <article class="proyecto proyecto--rojo proyecto--destacado" data-proyecto="laika" aria-labelledby="nombre-laika">
+                <div class="proyecto__cabecera">
+                  <p class="proyecto__etiqueta"><span data-en="FEATURED PROJECT">PROYECTO DESTACADO</span> • 2025–2026</p>
+                  <h3 class="proyecto__nombre" id="nombre-laika">Laika</h3>
+                  <p class="proyecto__subtitulo" data-en="GO2 Robotics System · Robotics">GO2 Robotics System · Robótica</p>
+                </div>
+                <div class="tarjeta--punteada proyecto__descripcion">
+                  <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="16"/></svg>
+                  <p class="texto-etiqueta">[ README.md ]</p>
+                  <p class="texto-cuerpo" data-en="Three-layer architecture for a Unitree GO2 robot: perception, camera streaming, navigation and safety controls across edge, gateway and server.">Arquitectura en tres capas para un robot Unitree GO2: percepción, streaming de cámara, navegación y controles de seguridad entre edge, gateway y servidor.</p>
+                  <button type="button" class="proyecto__ver-mas" data-abrir-proyecto="laika" data-en="[ see more → ]">[ ver más → ]</button>
+                </div>
+                <ul class="proyecto__tecnologias" role="list" aria-label="Tecnologías" data-en-aria="Technologies">
+                  <li>Python</li><li>WebRTC</li><li>Computer Vision</li><li>LiDAR</li>
+                </ul>
+                <div class="proyecto__botones">
+                  <a class="proyecto__boton proyecto__boton--codigo" href="https://github.com/Bensagra/go2_Raspi" target="_blank" rel="noopener noreferrer"><span data-en="&amp;lt;/&amp;gt; Code">&lt;/&gt; Código</span></a>
+                </div>
+                <!-- Ficha completa (se abre al tocar la tarjeta) -->
+                <div class="proyecto__ficha" hidden>
+                  <p data-en="LAIKA is the robotics project I lead at ORT: a system for the Unitree GO2 quadruped robot organized in three layers. The edge (a Raspberry Pi on the robot) reads the sensors and protects the robot; the server does all the heavy analysis; the operator dashboard shows everything live and records missions.">LAIKA es el proyecto de robótica que lidero en ORT: un sistema para el robot cuadrúpedo Unitree GO2 organizado en tres capas. El edge (una Raspberry Pi arriba del robot) lee los sensores y lo protege; el servidor hace todo el análisis pesado; el panel del operador muestra todo en vivo y graba misiones.</p>
+                  <ul class="ficha__lista">
+                    <li data-en="Safety guard on the edge: reads the raw LiDAR and vetoes any command that would crash or fall, even if the network drops">Guardia de seguridad en el edge: lee el LiDAR crudo y frena cualquier orden que lo haga chocar o caerse, aunque se corte la red</li>
+                    <li data-en="Person identification (YOLOX + YuNet + SFace): numbers each person and recognizes them on another day">Identificación de personas (YOLOX + YuNet + SFace): numera a cada persona y la reconoce otro día</li>
+                    <li data-en="Thermal camera with person detection, streamed live as a heat map">Cámara térmica con detección de personas, transmitida en vivo como mapa de calor</li>
+                    <li data-en="Autonomous exploration: maps the place and goes looking for people">Exploración autónoma: mapea el lugar y sale a buscar personas</li>
+                    <li data-en="Missions: records GO2 video, Arducam, thermal and the LiDAR map, with a built-in player">Misiones: graba video del GO2, Arducam, térmica y el mapa LiDAR, con reproductor propio</li>
+                    <li data-en="MQTT for telemetry and binary WebSocket for media (about 33% lighter than base64)">MQTT para telemetría y WebSocket binario para la media (≈33% más liviano que base64)</li>
+                  </ul>
+                  <div class="ficha__fotos"></div>
+                </div>
+              </article>
+            </li>
+
+            <!-- 2 · NeuroLinked -->
+            <li>
+              <article class="proyecto proyecto--oscuro" data-proyecto="neurolinked" aria-labelledby="nombre-neurolinked">
+                <div class="proyecto__cabecera">
+                  <p class="proyecto__etiqueta"><span data-en="PROJECT">PROYECTO</span> 02 • 2025–2026</p>
+                  <h3 class="proyecto__nombre" id="nombre-neurolinked">NeuroLinked</h3>
+                  <p class="proyecto__subtitulo" data-en="EEG + AI · Smart home">EEG + IA · Domótica</p>
+                </div>
+                <div class="tarjeta--punteada proyecto__descripcion">
+                  <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="16"/></svg>
+                  <p class="texto-etiqueta">[ README.md ]</p>
+                  <p class="texto-cuerpo" data-en="An AI model that reads the brain’s electrical signals (EEG) to control the house: lights, curtains, air conditioning.">Un modelo de IA que interpreta las señales eléctricas del cerebro (EEG) para controlar la casa: luces, cortinas, aire acondicionado.</p>
+                  <button type="button" class="proyecto__ver-mas" data-abrir-proyecto="neurolinked" data-en="[ see more → ]">[ ver más → ]</button>
+                </div>
+                <ul class="proyecto__tecnologias" role="list" aria-label="Tecnologías" data-en-aria="Technologies">
+                  <li>PyTorch</li><li>MNE</li><li>EEG</li><li>IoT</li>
+                </ul>
+                <div class="proyecto__botones">
+                  <a class="proyecto__boton proyecto__boton--codigo" href="https://github.com/emitejadaa/NeuroLinked" target="_blank" rel="noopener noreferrer"><span data-en="&amp;lt;/&amp;gt; Code">&lt;/&gt; Código</span></a>
+                </div>
+                <div class="proyecto__ficha" hidden>
+                  <p data-en="Team project: a platform that analyzes electroencephalograms with neural networks and turns the prediction into a real action. You upload an EDF file, the model classifies the brain state (rest, left or right hand) and, depending on the result, turns a smart light on or off.">Proyecto en equipo: una plataforma que analiza electroencefalogramas con redes neuronales y convierte la predicción en una acción real. Subís un archivo EDF, el modelo clasifica el estado del cerebro (reposo, mano izquierda o derecha) y, según el resultado, prende o apaga una luz inteligente.</p>
+                  <ul class="ficha__lista">
+                    <li data-en="MNE preprocessing: band-pass and notch filters, resampling and per-channel normalization">Preprocesamiento con MNE: filtros paso banda y notch, resampleo y normalización por canal</li>
+                    <li data-en="EEGNet, Conv-RNN and Transformer models in PyTorch">Modelos EEGNet, Conv-RNN y Transformers en PyTorch</li>
+                    <li data-en="REST API /predict in Node that runs the Python model">API REST /predict en Node que ejecuta el modelo en Python</li>
+                    <li data-en="Integration with Tuya devices (smart lights)">Integración con dispositivos Tuya (luces inteligentes)</li>
+                    <li data-en="Predictions in 0.2 to 2 seconds">Predicciones en 0,2 a 2 segundos</li>
+                  </ul>
+                  <div class="ficha__fotos"></div>
+                </div>
+              </article>
+            </li>
+
+            <!-- 3 · CartaLista -->
+            <li>
+              <article class="proyecto proyecto--crema" data-proyecto="cartalista" aria-labelledby="nombre-cartalista">
+                <div class="proyecto__cabecera">
+                  <p class="proyecto__etiqueta"><span data-en="PROJECT">PROYECTO</span> 03 • 2026</p>
+                  <h3 class="proyecto__nombre" id="nombre-cartalista">CartaLista</h3>
+                  <p class="proyecto__subtitulo" data-en="SaaS · AI-powered digital menus">SaaS · Cartas digitales con IA</p>
+                </div>
+                <div class="tarjeta--punteada proyecto__descripcion">
+                  <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="16"/></svg>
+                  <p class="texto-etiqueta">[ README.md ]</p>
+                  <p class="texto-cuerpo" data-en="Digital menu SaaS for restaurants: upload photos of the menu and AI loads it for you, with branches, prices and a custom design.">SaaS de cartas digitales para restaurantes: subís fotos de la carta y la IA la carga sola, con sucursales, precios y diseño propio.</p>
+                  <button type="button" class="proyecto__ver-mas" data-abrir-proyecto="cartalista" data-en="[ see more → ]">[ ver más → ]</button>
+                </div>
+                <ul class="proyecto__tecnologias" role="list" aria-label="Tecnologías" data-en-aria="Technologies">
+                  <li>Next.js</li><li>Supabase</li><li>Gemini</li><li>TypeScript</li>
+                </ul>
+                <div class="proyecto__botones">
+                  <a class="proyecto__boton proyecto__boton--web" href="https://menues.vercel.app" target="_blank" rel="noopener noreferrer"><img src="imagenes/emoji-globo.png" alt="" width="14" height="14">Web</a>
+                  <a class="proyecto__boton proyecto__boton--codigo" href="https://github.com/Bensagra/menues" target="_blank" rel="noopener noreferrer"><span data-en="&amp;lt;/&amp;gt; Code">&lt;/&gt; Código</span></a>
+                </div>
+                <div class="proyecto__ficha" hidden>
+                  <p data-en="“Your menu, up to date in minutes.” Each restaurant creates its business and branches, loads the menu by hand or from photos read by AI, reviews every change before publishing and shares a fast public menu per branch, no account needed.">“Tu carta actualizada, en minutos.” Cada restaurante crea su negocio y sus sucursales, carga la carta a mano o desde fotos que lee la IA, revisa cada cambio antes de publicarlo y comparte una carta pública por sucursal, rápida y sin cuenta.</p>
+                  <ul class="ficha__lista">
+                    <li data-en="Menu reading from photos with AI (Gemini or Grok) in a separate worker">Lectura de cartas desde fotos con IA (Gemini o Grok) en un worker aparte</li>
+                    <li data-en="Menu design proposed by AI from the venue’s logo and photos">Diseño de la carta propuesto por IA a partir del logo y las fotos del local</li>
+                    <li data-en="Prices and availability per branch, with variants and extras">Precios y disponibilidad por sucursal, con variantes y extras</li>
+                    <li data-en="Roles, admin panel, plans, limits and audit log">Roles, panel de administración, planes, límites y auditoría</li>
+                    <li data-en="Supabase: Postgres, Auth and Storage">Supabase: Postgres, Auth y Storage</li>
+                  </ul>
+                  <div class="ficha__fotos"></div>
+                </div>
+              </article>
+            </li>
+
+            <!-- 4 · QR Studio -->
+            <li>
+              <article class="proyecto proyecto--oscuro" data-proyecto="qr-studio" aria-labelledby="nombre-qr-studio">
+                <div class="proyecto__cabecera">
+                  <p class="proyecto__etiqueta"><span data-en="PROJECT">PROYECTO</span> 04 • 2026</p>
+                  <h3 class="proyecto__nombre" id="nombre-qr-studio">QR Studio</h3>
+                  <p class="proyecto__subtitulo" data-en="Dynamic QR · NFC · iOS">QR dinámicos · NFC · iOS</p>
+                </div>
+                <div class="tarjeta--punteada proyecto__descripcion">
+                  <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="16"/></svg>
+                  <p class="texto-etiqueta">[ README.md ]</p>
+                  <p class="texto-cuerpo" data-en="A dashboard to manage dynamic QR codes, short links and NFC tags for each venue, with its own iPhone app to write them.">Panel para administrar QR dinámicos, links cortos y etiquetas NFC de cada local, con una app propia de iPhone para grabarlas.</p>
+                  <button type="button" class="proyecto__ver-mas" data-abrir-proyecto="qr-studio" data-en="[ see more → ]">[ ver más → ]</button>
+                </div>
+                <ul class="proyecto__tecnologias" role="list" aria-label="Tecnologías" data-en-aria="Technologies">
+                  <li>Next.js</li><li>Supabase</li><li>Swift</li><li>NFC</li>
+                </ul>
+                <div class="proyecto__botones">
+                  <a class="proyecto__boton proyecto__boton--web" href="https://qr-dinamicos-nine.vercel.app" target="_blank" rel="noopener noreferrer"><img src="imagenes/emoji-globo.png" alt="" width="14" height="14">Web</a>
+                  <a class="proyecto__boton proyecto__boton--codigo" href="https://github.com/Bensagra/qr_dinamicos" target="_blank" rel="noopener noreferrer"><span data-en="&amp;lt;/&amp;gt; Code">&lt;/&gt; Código</span></a>
+                </div>
+                <div class="proyecto__ficha" hidden>
+                  <p data-en="Each venue has its NFC and menu links. The QR codes are dynamic: the destination changes without reprinting anything, and they can even be printed empty and get their destination the first time someone scans them.">Cada local tiene sus enlaces NFC y de menú. Los QR son dinámicos: se cambia el destino sin reimprimir nada, y hasta se pueden imprimir vacíos y elegir el destino la primera vez que alguien los escanea.</p>
+                  <ul class="ficha__lista">
+                    <li data-en="Own link shortener, no Bitly needed">Acortador de links propio, sin depender de Bitly</li>
+                    <li data-en="Photo menu: builds a PDF automatically and the venue’s QR opens it">Menú en fotos: arma un PDF solo y el QR del local pasa a abrirlo</li>
+                    <li data-en="NFC writing from Chrome on Android and a native iPhone app with Core NFC">Grabación NFC desde Chrome en Android y app nativa de iPhone con Core NFC</li>
+                    <li data-en="Per-venue users with limited permissions">Usuarios por local con permisos limitados</li>
+                    <li data-en="Downloadable QR codes in PNG (1024 px) or SVG">QR descargables en PNG (1024 px) o SVG</li>
+                  </ul>
+                  <div class="ficha__fotos"></div>
+                </div>
+              </article>
+            </li>
+
+            <!-- 5 · BBYO Connect -->
+            <li>
+              <article class="proyecto proyecto--crema" data-proyecto="bbyo-connect" aria-labelledby="nombre-bbyo-connect">
+                <div class="proyecto__cabecera">
+                  <p class="proyecto__etiqueta"><span data-en="PROJECT">PROYECTO</span> 05 • 2026</p>
+                  <h3 class="proyecto__nombre" id="nombre-bbyo-connect">BBYO Connect</h3>
+                  <p class="proyecto__subtitulo" data-en="Backend · Closed social network">Backend · Red social cerrada</p>
+                </div>
+                <div class="tarjeta--punteada proyecto__descripcion">
+                  <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="16"/></svg>
+                  <p class="texto-etiqueta">[ README.md ]</p>
+                  <p class="texto-cuerpo" data-en="Backend for a closed, safe social network for BBYO teens and chapters: feed, real-time messaging, events and moderation.">Backend de una red social cerrada y segura para los teens y capítulos de BBYO: feed, mensajes en tiempo real, eventos y moderación.</p>
+                  <button type="button" class="proyecto__ver-mas" data-abrir-proyecto="bbyo-connect" data-en="[ see more → ]">[ ver más → ]</button>
+                </div>
+                <ul class="proyecto__tecnologias" role="list" aria-label="Tecnologías" data-en-aria="Technologies">
+                  <li>Node.js</li><li>TypeScript</li><li>Socket.IO</li><li>PostgreSQL</li>
+                </ul>
+                <div class="proyecto__botones">
+                  <a class="proyecto__boton proyecto__boton--codigo" href="https://github.com/Bensagra/bbyo_connect_back" target="_blank" rel="noopener noreferrer"><span data-en="&amp;lt;/&amp;gt; Code">&lt;/&gt; Código</span></a>
+                </div>
+                <div class="proyecto__ficha" hidden>
+                  <p data-en="A social network designed to protect the people who use it: a new teen stays pending until two verified teens vouch for them, and every chapter needs an advisor’s approval.">Una red social pensada para cuidar a quienes la usan: un teen nuevo queda pendiente hasta que dos teens verificados lo avalan, y cada capítulo necesita la aprobación de un asesor.</p>
+                  <ul class="ficha__lista">
+                    <li data-en="Express + Socket.IO: messages, presence and “typing…” in real time">Express + Socket.IO: mensajes, presencia y “escribiendo…” en tiempo real</li>
+                    <li data-en="Prisma + PostgreSQL, Zod validation and Argon2 passwords">Prisma + PostgreSQL, validación con Zod y contraseñas con Argon2</li>
+                    <li data-en="Feed, stories, events with reminders and a chapter map">Feed, historias, eventos con recordatorios y mapa de capítulos</li>
+                    <li data-en="Reports, moderation (hide, suspend, ban) and audit log">Reportes, moderación (ocultar, suspender, banear) y registro de auditoría</li>
+                    <li data-en="Rate limiting, Helmet and optional Redis to scale">Rate limit, Helmet y Redis opcional para escalar</li>
+                  </ul>
+                  <div class="ficha__fotos"></div>
+                </div>
+              </article>
+            </li>
+
+            <!-- 6 · Scraping App -->
+            <li>
+              <article class="proyecto proyecto--oscuro" data-proyecto="scraping-app" aria-labelledby="nombre-scraping">
+                <div class="proyecto__cabecera">
+                  <p class="proyecto__etiqueta"><span data-en="PROJECT">PROYECTO</span> 06 • 2025</p>
+                  <h3 class="proyecto__nombre" id="nombre-scraping">Scraping App</h3>
+                  <p class="proyecto__subtitulo" data-en="Los Angeles, USA · Freelance">Los Ángeles, EE.UU. · Freelance</p>
+                </div>
+                <div class="tarjeta--punteada proyecto__descripcion">
+                  <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="16"/></svg>
+                  <p class="texto-etiqueta">[ README.md ]</p>
+                  <p class="texto-cuerpo" data-en="Web app that used a scraping API to collect public data, process it and present it in an orderly way for reports and analysis.">Aplicación web que usaba una API de scraping para obtener datos públicos, procesarlos y mostrarlos ordenados para reportes y análisis.</p>
+                  <button type="button" class="proyecto__ver-mas" data-abrir-proyecto="scraping-app" data-en="[ see more → ]">[ ver más → ]</button>
+                </div>
+                <ul class="proyecto__tecnologias" role="list" aria-label="Tecnologías" data-en-aria="Technologies">
+                  <li>Web scraping</li><li>REST API</li><li data-en="Data">Datos</li><li data-en="Reports">Reportes</li>
+                </ul>
+                <div class="proyecto__botones">
+                  <span class="proyecto__boton proyecto__boton--privado" data-en="Private client code">Código privado del cliente</span>
+                </div>
+                <div class="proyecto__ficha" hidden>
+                  <p data-en="Occasional job (2025) for Los Angeles, United States. A web app that used a scraping API to collect public data —such as names, addresses and phone numbers—, process it and show it in an orderly way to use in reports and analysis.">Trabajo ocasional (2025) para Los Ángeles, Estados Unidos. Una aplicación web que usaba una API de scraping para obtener datos públicos —como nombres, direcciones y teléfonos—, procesarlos y mostrarlos de forma ordenada para su uso en reportes y análisis.</p>
+                  <ul class="ficha__lista">
+                    <li data-en="Integration with a scraping API">Integración con una API de scraping</li>
+                    <li data-en="Processing of public data">Procesamiento de datos públicos</li>
+                    <li data-en="Ordered views for reports and analysis">Vistas ordenadas para reportes y análisis</li>
+                  </ul>
+                  <div class="ficha__fotos"></div>
+                </div>
+              </article>
+            </li>
+
+            <!-- 7 · Menta Café -->
+            <li>
+              <article class="proyecto proyecto--crema" data-proyecto="menta-cafe" aria-labelledby="nombre-menta">
+                <div class="proyecto__cabecera">
+                  <p class="proyecto__etiqueta"><span data-en="PROJECT">PROYECTO</span> 07 • 2025</p>
+                  <h3 class="proyecto__nombre" id="nombre-menta">Menta Café</h3>
+                  <p class="proyecto__subtitulo" data-en="Full stack · Real e-commerce">Full stack · E-commerce real</p>
+                </div>
+                <div class="tarjeta--punteada proyecto__descripcion">
+                  <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="16"/></svg>
+                  <p class="texto-etiqueta">[ README.md ]</p>
+                  <p class="texto-cuerpo" data-en="A real e-commerce for a coffee shop: products, orders, user accounts and admin tools.">E-commerce real para una cafetería: productos, pedidos, cuentas de usuario y herramientas de administración.</p>
+                  <button type="button" class="proyecto__ver-mas" data-abrir-proyecto="menta-cafe" data-en="[ see more → ]">[ ver más → ]</button>
+                </div>
+                <ul class="proyecto__tecnologias" role="list" aria-label="Tecnologías" data-en-aria="Technologies">
+                  <li>Node.js</li><li>TypeScript</li><li>Prisma</li><li>Auth</li>
+                </ul>
+                <div class="proyecto__botones">
+                  <a class="proyecto__boton proyecto__boton--web" href="https://www.mentacafe.com/" target="_blank" rel="noopener noreferrer"><img src="imagenes/emoji-globo.png" alt="" width="14" height="14">Web</a>
+                  <a class="proyecto__boton proyecto__boton--codigo" href="https://github.com/Bensagra/menta-backend" target="_blank" rel="noopener noreferrer"><span data-en="&amp;lt;/&amp;gt; Code">&lt;/&gt; Código</span></a>
+                </div>
+                <div class="proyecto__ficha" hidden>
+                  <p data-en="A real e-commerce for a coffee shop, live in production.">E-commerce real para una cafetería, funcionando en producción.</p>
+                  <ul class="ficha__lista">
+                    <li data-en="Product catalog">Catálogo de productos</li>
+                    <li data-en="Orders">Pedidos</li>
+                    <li data-en="User accounts and authentication">Cuentas de usuario y autenticación</li>
+                    <li data-en="Admin tools">Herramientas de administración</li>
+                  </ul>
+                  <div class="ficha__fotos"></div>
+                </div>
+              </article>
+            </li>
+
+            <!-- 8 · Meirim Platform -->
+            <li>
+              <article class="proyecto proyecto--oscuro" data-proyecto="meirim" aria-labelledby="nombre-meirim">
+                <div class="proyecto__cabecera">
+                  <p class="proyecto__etiqueta"><span data-en="PROJECT">PROYECTO</span> 08 • 2026</p>
+                  <h3 class="proyecto__nombre" id="nombre-meirim">Meirim Platform</h3>
+                  <p class="proyecto__subtitulo" data-en="Platform · Community backend">Plataforma · Backend comunitario</p>
+                </div>
+                <div class="tarjeta--punteada proyecto__descripcion">
+                  <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="16"/></svg>
+                  <p class="texto-etiqueta">[ README.md ]</p>
+                  <p class="texto-cuerpo" data-en="Backend for a community platform with roles, news, gallery, products, rankings, push notifications and data migrations.">Backend para una plataforma comunitaria con roles, noticias, galería, productos, rankings, notificaciones push y migraciones de datos.</p>
+                  <button type="button" class="proyecto__ver-mas" data-abrir-proyecto="meirim" data-en="[ see more → ]">[ ver más → ]</button>
+                </div>
+                <ul class="proyecto__tecnologias" role="list" aria-label="Tecnologías" data-en-aria="Technologies">
+                  <li>JavaScript</li><li>Prisma</li><li>Supabase</li><li>Jest</li>
+                </ul>
+                <div class="proyecto__botones">
+                  <a class="proyecto__boton proyecto__boton--codigo" href="https://github.com/Bensagra/meirim-backend" target="_blank" rel="noopener noreferrer"><span data-en="&amp;lt;/&amp;gt; Code">&lt;/&gt; Código</span></a>
+                </div>
+                <div class="proyecto__ficha" hidden>
+                  <p data-en="Backend for a community platform.">Backend para una plataforma comunitaria.</p>
+                  <ul class="ficha__lista">
+                    <li data-en="User roles">Roles de usuario</li>
+                    <li data-en="News and gallery">Noticias y galería</li>
+                    <li data-en="Products and rankings">Productos y rankings</li>
+                    <li data-en="Push notifications">Notificaciones push</li>
+                    <li data-en="Data migrations">Migraciones de datos</li>
+                    <li data-en="Tests with Jest">Tests con Jest</li>
+                  </ul>
+                  <div class="ficha__fotos"></div>
+                </div>
+              </article>
+            </li>
+
+            <!-- 9 · Turkey Hombre -->
+            <li>
+              <article class="proyecto proyecto--crema" data-proyecto="turkey-hombre" aria-labelledby="nombre-turkey">
+                <div class="proyecto__cabecera">
+                  <p class="proyecto__etiqueta"><span data-en="PROJECT">PROYECTO</span> 09 • 2025</p>
+                  <h3 class="proyecto__nombre" id="nombre-turkey">Turkey Hombre</h3>
+                  <p class="proyecto__subtitulo" data-en="E-commerce · Clothing store">E-commerce · Indumentaria</p>
+                </div>
+                <div class="tarjeta--punteada proyecto__descripcion">
+                  <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="16"/></svg>
+                  <p class="texto-etiqueta">[ README.md ]</p>
+                  <p class="texto-cuerpo" data-en="Shopping experience for a clothing brand with catalog, cart and its own API deployed in production.">Experiencia de compra para indumentaria con catálogo, carrito y API propia desplegada en producción.</p>
+                  <button type="button" class="proyecto__ver-mas" data-abrir-proyecto="turkey-hombre" data-en="[ see more → ]">[ ver más → ]</button>
+                </div>
+                <ul class="proyecto__tecnologias" role="list" aria-label="Tecnologías" data-en-aria="Technologies">
+                  <li>JavaScript</li><li>REST API</li><li>E-commerce</li><li>Vercel</li>
+                </ul>
+                <div class="proyecto__botones">
+                  <a class="proyecto__boton proyecto__boton--web" href="https://www.turkeyhombre.com.ar/" target="_blank" rel="noopener noreferrer"><img src="imagenes/emoji-globo.png" alt="" width="14" height="14">Web</a>
+                  <a class="proyecto__boton proyecto__boton--codigo" href="https://github.com/Bensagra/turkey-api" target="_blank" rel="noopener noreferrer"><span data-en="&amp;lt;/&amp;gt; Code">&lt;/&gt; Código</span></a>
+                </div>
+                <div class="proyecto__ficha" hidden>
+                  <p data-en="Shopping experience for a clothing brand, with its own API deployed in production.">Experiencia de compra para una marca de indumentaria, con API propia desplegada en producción.</p>
+                  <ul class="ficha__lista">
+                    <li data-en="Catalog">Catálogo</li>
+                    <li data-en="Shopping cart">Carrito de compras</li>
+                    <li data-en="Own REST API">API REST propia</li>
+                    <li data-en="Deployed on Vercel">Deploy en Vercel</li>
+                  </ul>
+                  <div class="ficha__fotos"></div>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         06 · TERMINAL — controla todo el portfolio (ver interacciones.js)
+         Arranca vacía. Con ⌘K, Ctrl+K o "/" se abre flotando en cualquier pantalla.
+         =================================================================== -->
+    <section class="seccion" id="terminal" data-tema="oscuro" aria-labelledby="titulo-terminal">
+      <div class="lienzo">
+        <p class="antetitulo terminal__antetitulo en-lienzo" data-en="06 — HACKER MODE / CLI OVERLAY">06 — MODO HACKER / CLI OVERLAY</p>
+        <h2 class="terminal__titulo en-lienzo" id="titulo-terminal" data-en="Interactive Terminal">Terminal Interactiva</h2>
+        <p class="terminal__atajo en-lienzo" data-en="Shortcut: [ ⌘K ] or [ / ] from any view">Atajo: [ ⌘K ] o [ / ] en cualquier vista</p>
+
+        <div class="ventana ventana--terminal en-lienzo" data-ventana-terminal>
+          <div class="ventana__barra">
+            <span class="ventana__punto ventana__punto--rojo" aria-hidden="true"></span>
+            <span class="ventana__punto ventana__punto--amarillo" aria-hidden="true"></span>
+            <span class="ventana__punto ventana__punto--verde" aria-hidden="true"></span>
+            <span class="ventana__titulo" aria-hidden="true" data-consola-titulo>benyamin@portfolio ~ zsh</span>
+            <button type="button" class="ventana__cerrar" data-cerrar-consola aria-label="Cerrar la terminal" data-en-aria="Close the terminal">esc</button>
+          </div>
+
+          <div class="consola" data-consola>
+            <div class="consola__historial" role="log" aria-live="polite" aria-label="Salida de la terminal" data-en-aria="Terminal output" data-consola-historial>
+              <p class="consola__ayuda" data-en="Need help? Type <button type=&quot;button&quot; class=&quot;consola__comando-boton&quot; data-comando=&quot;/help&quot;>/help</button>">¿Necesitás ayuda? Escribí <button type="button" class="consola__comando-boton" data-comando="/help">/help</button></p>
+            </div>
+
+            <form class="consola__entrada" autocomplete="off" data-consola-formulario>
+              <label class="consola__flecha" for="consola-campo" data-consola-ruta>~</label>
+              <input id="consola-campo" class="consola__campo" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Escribí un comando" data-en-aria="Type a command" aria-describedby="consola-sugerencias" data-consola-campo>
+              <span class="consola__cursor" aria-hidden="true">_</span>
+            </form>
+            <ul class="consola__sugerencias" id="consola-sugerencias" role="list" data-consola-sugerencias></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         07 · CONTACTO
+         =================================================================== -->
+    <section class="seccion" id="contacto" data-tema="claro" aria-labelledby="titulo-contacto">
+      <div class="lienzo">
+        <p class="antetitulo contacto__antetitulo en-lienzo" data-en="07 — CONTACT">07 — CONTACTO</p>
+        <h2 class="contacto__nombre en-lienzo" id="titulo-contacto">Benyamin</h2>
+        <p class="contacto__pregunta en-lienzo" data-en="Want to meet me?">¿Querés conocerme?</p>
+
+        <button type="button" class="contacto__si en-lienzo" data-boton-si><span data-en="Yes">Sí</span></button>
+        <button type="button" class="contacto__no en-lienzo" data-boton-no><span>No</span></button>
+        <p class="contacto__nota en-lienzo" data-en="* In the prototype: &quot;No&quot; runs away">* En prototipo: "No" se escapa</p>
+
+        <div class="tarjeta canales en-lienzo" data-canales>
+          <h3 class="canales__titulo en-lienzo" data-en="Direct channels:">Canales directos:</h3>
+          <ul class="canales__lista en-lienzo" role="list">
+            <li><a class="canal" href="mailto:bensagra@gmail.com" data-canal="email">bensagra@gmail.com</a></li>
+            <li><a class="canal" href="https://github.com/Bensagra" target="_blank" rel="noopener noreferrer" data-canal="github">github.com/Bensagra</a></li>
+            <li><a class="canal" href="https://www.linkedin.com/in/benyamin-sagranichne-b8030a208/" target="_blank" rel="noopener noreferrer" data-canal="linkedin">LinkedIn ↗</a></li>
+            <li><a class="canal" href="documentos/benyamin-sagranichne-cv.pdf" target="_blank" rel="noopener" data-canal="cv" data-en="CV (PDF) ↗">CV (PDF) ↗</a></li>
+          </ul>
+          <p class="canales__pie en-lienzo" data-en="Designed &amp; inspired by Benyamin Sagranichne’s Moodboard • Buenos Aires">Diseñado e inspirado en el Moodboard de Benyamin Sagranichne • Buenos Aires</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       VENTANAS QUE SE ABREN ENCIMA DE TODO
+       =================================================================== -->
+
+  <!-- Terminal flotante: la misma terminal de la pantalla 06 se muda acá -->
+  <div class="consola-flotante" data-consola-flotante hidden>
+    <div class="consola-flotante__fondo" data-cerrar-consola></div>
+    <div class="consola-flotante__lugar" data-lugar-flotante></div>
+  </div>
+
+  <!-- Ficha completa de un proyecto (se llena con el contenido de la tarjeta) -->
+  <dialog class="ficha" data-ficha aria-labelledby="ficha-nombre">
+    <div class="ficha__panel" data-ficha-panel>
+      <header class="ficha__cabecera">
+        <p class="ficha__etiqueta" data-ficha-etiqueta></p>
+        <h2 class="ficha__nombre" id="ficha-nombre" data-ficha-nombre></h2>
+        <p class="ficha__subtitulo" data-ficha-subtitulo></p>
+        <button type="button" class="ficha__cerrar" data-cerrar-ficha aria-label="Cerrar" data-en-aria="Close">esc ×</button>
+      </header>
+      <div class="ficha__cuerpo">
+        <div class="ficha__texto tarjeta--punteada">
+          <svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="16"/></svg>
+          <p class="texto-etiqueta">[ README.md ]</p>
+          <div data-ficha-contenido></div>
+        </div>
+        <div class="ficha__lado">
+          <p class="texto-etiqueta ficha__titulo-bloque">[ STACK ]</p>
+          <ul class="proyecto__tecnologias ficha__tecnologias" role="list" data-ficha-tecnologias></ul>
+          <div class="ficha__botones" data-ficha-botones></div>
+        </div>
+      </div>
+      <div class="ficha__galeria">
+        <p class="texto-etiqueta ficha__titulo-bloque" data-en="[ PHOTOS ]">[ FOTOS ]</p>
+        <div class="ficha__fotos-lista" data-ficha-fotos></div>
+      </div>
+      <footer class="ficha__pie">
+        <button type="button" class="ficha__paso" data-ficha-anterior data-en="← previous">← anterior</button>
+        <span class="ficha__posicion" data-ficha-posicion>1 / 5</span>
+        <button type="button" class="ficha__paso" data-ficha-siguiente data-en="next →">siguiente →</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Foto ampliada -->
+  <dialog class="foto-grande" data-foto-grande aria-label="Foto ampliada" data-en-aria="Enlarged photo">
+    <button type="button" class="foto-grande__cerrar" data-cerrar-foto aria-label="Cerrar" data-en-aria="Close">esc ×</button>
+  </dialog>
+
+  <script src="interacciones.js" defer></script>
+  <script src="consola-archivos.js" defer></script>
+  <script src="consola.js" defer></script>
+</body>
+</html>

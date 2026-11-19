@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-19T11:15:37.592Z",
+        "reason": "Figma design specifies Inter (plus JetBrains Mono) for the Benyamin portfolio; user asked for an exact replica of the Figma"
+      }
+    ]
+  }
+}

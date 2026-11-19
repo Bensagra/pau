@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matías Ojman — Portfolio · Madrij</title>
+  <meta name="description" content="Portfolio de Matías Ojman, madrij: escuchar, acompañar, motivar y construir juntos. Haciendo un poco más feliz al mundo.">
+  <meta name="theme-color" content="#E5D7C9">
+  <link rel="icon" href="imagenes/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500&family=Fuzzy+Bubbles:wght@700&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Dibujos que se repiten (corona y sonrisa): se usan con <use href="#corona"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="corona" viewBox="138 138 182 136">
+      <path d="M145 163.5 L197.5 217.5 L230 145 L261 217.5 L314 163.5 L304 267.5 L157.5 267.5 Z M165 243.5 H293.5" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="sonrisa" viewBox="916 717 114 97">
+      <path d="M933 726.5 V754.5 M1013 726.5 V754.5 M925.5 785.5 Q973 820 1020.5 785.5" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <main>
+
+    <!-- =====================================================================
+         01 · PORTADA
+         ===================================================================== -->
+    <section class="diapositiva" id="portada" data-fondo="beige" aria-labelledby="titulo-portada">
+      <div class="lienzo">
+        <!-- Tarjeta verde: lo de adentro se ubica respecto de la tarjeta -->
+        <div class="tarjeta-verde portada__tarjeta en-lienzo" style="--x:80.4; --y:93.3; --w:1012.4; --h:772.4; --giro:-2">
+          <svg class="dibujo portada__corona en-tarjeta" style="--x:67.4; --y:32.4; --w:182; --h:136; --giro:2; color:#FFFFFF" aria-hidden="true"><use href="#corona"/></svg>
+
+          <h1 class="portada__nombre en-tarjeta" id="titulo-portada" style="--x:74.7; --y:228; --giro:-1.6">MATIAS OJMAN</h1>
+          <p class="portada__subtitulo en-tarjeta" style="--x:78.1; --y:374.9">PORTFOLIO · MADRIJ</p>
+
+          <ul class="lista-madrij portada__lista" aria-label="Qué hace un madrij">
+            <li class="en-tarjeta" style="--x:89.3; --y:488.2; --giro:1">· ESCUCHAR</li>
+            <li class="en-tarjeta" style="--x:489.1; --y:501.5; --giro:1">· ACOMPAÑAR</li>
+            <li class="en-tarjeta" style="--x:86.8; --y:560.9; --giro:1">· MOTIVAR</li>
+            <li class="en-tarjeta" style="--x:486.6; --y:573.8; --giro:1">· CONSTRUIR JUNTOS</li>
+          </ul>
+
+          <span class="portada__barra en-tarjeta" style="--x:69.4; --y:669.7; --w:346; --h:8; --giro:0.4" aria-hidden="true"></span>
+          <p class="portada__rol en-tarjeta" style="--x:67; --y:700.5; --giro:0.5" data-editar="rol">[ tu rol · año ]</p>
+          <svg class="dibujo tarjeta__sonrisa en-tarjeta" style="--x:825.4; --y:637; --w:114; --h:97; --giro:2; color:#FFFFFF" aria-hidden="true"><use href="#sonrisa"/></svg>
+        </div>
+
+        <p class="portada__lema en-lienzo" style="--x:108; --y:913; --giro:-1.5">haciendo un poco más feliz al mundo</p>
+
+        <ul class="valores" aria-label="Mis valores">
+          <li class="etiqueta etiqueta--respeto en-lienzo" style="--x:106.6; --y:1026.5; --w:203.8; --h:57.8; --giro:-3">respeto</li>
+          <li class="etiqueta etiqueta--confianza en-lienzo" style="--x:326.6; --y:1033.3; --w:224; --h:57.8; --giro:2">confianza</li>
+          <li class="etiqueta etiqueta--diversion en-lienzo" style="--x:566.6; --y:1026.5; --w:204; --h:57.8; --giro:-2">diversion</li>
+          <li class="etiqueta etiqueta--empatia en-lienzo" style="--x:786.6; --y:1033.4; --w:190.7; --h:57.8; --giro:3">empatía</li>
+        </ul>
+
+        <figure class="polaroid en-lienzo" style="--x:1160.1; --y:106.4; --w:653; --h:582; --giro:3; --abajo:62">
+          <img src="imagenes/foto-disfraces.jpg" alt="Matías con un grupo de chicas disfrazadas en una actividad" width="1520" height="1230">
+        </figure>
+        <figure class="polaroid polaroid--mitad en-lienzo" style="--x:1185.8; --y:652.9; --w:467.4; --h:368.4; --giro:-4; --abajo:67">
+          <img src="imagenes/foto-abrazo.jpg" alt="Matías disfrazado, sonriendo y abrazando a dos nenas" width="1600" height="1049">
+        </figure>
+        <figure class="polaroid polaroid--mitad en-lienzo" style="--x:1668.4; --y:748.4; --w:222.3; --h:263.3; --giro:5; --arriba:11; --costados:11; --abajo:56">
+          <img src="imagenes/foto-salon.jpg" alt="Un grupo de chicos y chicas en un salón decorado con banderines" width="920" height="899">
+        </figure>
+
+        <a class="numero numero--carmesi en-lienzo" href="#hola" style="--x:1784; --y:1064" aria-label="Siguiente: Hola, soy Matias">01</a>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         02 · HOLA, SOY MATIAS
+         ===================================================================== -->
+    <section class="diapositiva" id="hola" data-fondo="blanco" aria-labelledby="titulo-hola">
+      <div class="lienzo">
+        <h2 class="titulo titulo--verde en-lienzo" id="titulo-hola" style="--x:106; --y:84; --giro:-2; --tam:82.8">Hola, soy Matias</h2>
+        <svg class="decoracion-escritorio en-lienzo" style="--x:0; --y:0; --w:1920; --h:300" viewBox="0 0 1920 300" aria-hidden="true">
+          <path d="M110.0 239.5 C125.0 238.2 170.0 233.6 200.0 231.5 C230.0 229.4 260.0 227.7 290.0 227.0 C320.0 226.3 350.0 226.7 380.0 227.5 C410.0 228.3 440.0 229.8 470.0 232.0 C500.0 234.2 530.0 237.5 560.0 240.5 C590.0 243.5 620.0 247.6 650.0 250.0 C680.0 252.4 710.0 254.3 740.0 255.0 C770.0 255.7 800.0 255.3 830.0 254.0 C860.0 252.7 890.0 250.2 920.0 247.0 C950.0 243.8 995.0 236.6 1010.0 234.5" fill="none" stroke="#B50442" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Nota "Mi historia" -->
+        <article class="nota nota--beige en-lienzo" style="--x:106.4; --y:306.4; --w:693.1; --h:533.1; --giro:-1" aria-labelledby="titulo-historia">
+          <h3 class="nota__titulo en-tarjeta" id="titulo-historia" style="--x:36; --y:44">MI HISTORIA</h3>
+          <div class="nota__renglones en-tarjeta" style="--x:36; --y:75; --w:621; --renglones:7">
+            <p data-editar="historia">Escribí acá quién sos, cómo empezaste como <br>madrij y qué es lo que más te mueve.</p>
+          </div>
+        </article>
+        <span class="cinta cinta--carmesi en-lienzo" style="--x:381.5; --y:285; --w:133; --h:46; --giro:-2.5" aria-hidden="true"></span>
+
+        <figure class="polaroid en-lienzo" style="--x:873; --y:306.4; --w:493; --h:387; --giro:3; --abajo:67">
+          <img src="imagenes/foto-abrazo.jpg" alt="Matías disfrazado, sonriendo y abrazando a dos nenas" width="1600" height="1049">
+          <figcaption>[ tu nombre · edad ]</figcaption>
+        </figure>
+
+        <!-- Tarjeta verde "El ser madrij" -->
+        <article class="tarjeta-verde ser-madrij en-lienzo" style="--x:1386.55; --y:266.65; --w:452.4; --h:559.1; --giro:2" aria-labelledby="titulo-ser-madrij">
+          <h3 class="ser-madrij__titulo en-tarjeta" id="titulo-ser-madrij" style="--x:40; --y:63">El ser madrij:</h3>
+          <ul class="lista-madrij">
+            <li class="en-tarjeta" style="--x:40; --y:157">· ESCUCHAR</li>
+            <li class="en-tarjeta" style="--x:40; --y:238">· ACOMPAÑAR</li>
+            <li class="en-tarjeta" style="--x:40; --y:322">· MOTIVAR</li>
+            <li class="en-tarjeta" style="--x:40; --y:405">· CONSTRUIR JUNTOS</li>
+          </ul>
+          <svg class="dibujo tarjeta__sonrisa en-tarjeta" style="--x:316; --y:452; --w:82; --h:70; color:#FFFFFF" aria-hidden="true"><use href="#sonrisa"/></svg>
+        </article>
+
+        <p class="mis-valores en-lienzo" style="--x:106; --y:910">mis valores</p>
+        <ul class="valores valores--grandes" aria-label="Mis valores">
+          <li class="etiqueta etiqueta--respeto en-lienzo" style="--x:106.6; --y:973.2; --w:278.6; --h:79.1; --giro:-2">respeto</li>
+          <li class="etiqueta etiqueta--confianza en-lienzo" style="--x:416; --y:973.4; --w:278.3; --h:79.1; --giro:2">confianza</li>
+          <li class="etiqueta etiqueta--diversion en-lienzo" style="--x:725.3; --y:973.2; --w:278.8; --h:79.1; --giro:-2">diversion</li>
+          <li class="etiqueta etiqueta--empatia en-lienzo" style="--x:1034.6; --y:973.4; --w:278.6; --h:79.1; --giro:2">empatía</li>
+          <li class="etiqueta etiqueta--comunidad en-lienzo" style="--x:1343.9; --y:973.2; --w:278.3; --h:79.1; --giro:-2">comunidad</li>
+        </ul>
+
+        <p class="pie en-lienzo" style="--x:96; --y:1110">MATIAS OJMAN · PORTFOLIO</p>
+        <a class="numero numero--verde en-lienzo" href="#camino" style="--x:1784; --y:1064" aria-label="Siguiente: Mi camino">02</a>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         03 · MI CAMINO
+         ===================================================================== -->
+    <section class="diapositiva" id="camino" data-fondo="verde" aria-labelledby="titulo-camino">
+      <div class="lienzo">
+        <h2 class="titulo en-lienzo" id="titulo-camino" style="--x:106; --y:86; --giro:-1; --tam:85.4">Mi camino</h2>
+        <p class="camino__subtitulo en-lienzo" style="--x:119; --y:213; --giro:-3">como madrij</p>
+
+        <!-- El camino punteado y las líneas que bajan/suben a cada tarjeta -->
+        <svg class="decoracion-escritorio en-lienzo" style="--x:0; --y:0; --w:1920; --h:1200" viewBox="0 0 1920 1200" aria-hidden="true">
+          <path class="camino__linea" d="M79.9 626.0 C90.2 623.5 121.0 614.5 141.8 610.9 C162.7 607.3 175.9 603.7 205.0 604.6 C234.1 605.5 287.2 611.7 316.1 616.1 C345.0 620.5 357.7 625.8 378.4 630.8 C399.1 635.8 419.6 641.8 440.4 646.3 C461.2 650.8 482.1 655.2 503.2 657.7 C524.3 660.2 543.5 662.4 567.1 661.1 C590.7 659.8 619.0 655.2 645.0 650.0 C671.0 644.8 699.9 636.2 723.1 629.8 C746.3 623.4 763.6 617.2 784.0 611.4 C804.4 605.6 824.6 599.8 845.2 594.8 C865.8 589.8 886.5 584.9 907.4 581.6 C928.3 578.3 946.7 575.5 970.5 574.9 C994.3 574.3 1023.8 575.0 1050.0 578.0 C1076.2 581.0 1104.6 587.5 1127.8 592.8 C1151.0 598.1 1168.7 603.5 1188.9 609.6 C1209.2 615.7 1229.1 622.5 1249.3 629.2 C1269.5 635.9 1289.7 643.1 1309.9 649.8 C1330.1 656.5 1350.0 663.1 1370.3 669.5 C1390.6 675.9 1411.3 683.1 1432.0 688.0 C1452.7 692.9 1473.5 696.4 1494.5 698.9 C1515.5 701.4 1536.9 703.2 1558.1 703.1 C1579.3 703.0 1600.7 701.0 1621.7 698.0 C1642.7 695.0 1663.5 690.0 1684.1 684.9 C1704.7 679.8 1724.8 673.5 1745.1 667.2 C1765.4 660.9 1785.8 654.0 1805.9 647.2 C1826.0 640.4 1855.6 629.9 1865.6 626.4"/>
+          <path class="camino__conector" d="M266.5 516 V594 M666.5 696 V730 M1066.5 516 V563 M1466.5 694 V728"/>
+        </svg>
+
+        <ol class="camino__lista" aria-label="Mi camino como madrij">
+          <li>
+            <article class="nota nota--paso en-lienzo" style="--x:86.6; --y:286.6; --w:359.1; --h:225.8; --giro:-2">
+              <p class="paso__anio" data-editar="anio">[ AÑO ]</p>
+              <p class="paso__rol" data-editar="rol">[ Rol / Grupo ]</p>
+              <p class="paso__texto" data-editar="que-hiciste">Contá qué hiciste.</p>
+            </article>
+            <span class="cinta cinta--carmesi en-lienzo" style="--x:196.5; --y:263; --w:135; --h:48; --giro:-3" aria-hidden="true"></span>
+            <span class="paso__numero paso__numero--carmesi en-lienzo" style="--x:222.5; --y:593.5" aria-hidden="true">1</span>
+          </li>
+          <li>
+            <article class="nota nota--paso en-lienzo" style="--x:486.7; --y:726.6; --w:359.1; --h:225.8; --giro:2">
+              <p class="paso__anio" data-editar="anio">[ AÑO ]</p>
+              <p class="paso__rol" data-editar="rol">[ Rol / Grupo ]</p>
+              <p class="paso__texto" data-editar="que-hiciste">Contá qué hiciste.</p>
+            </article>
+            <span class="cinta cinta--granate en-lienzo" style="--x:604; --y:707; --w:133; --h:41; --giro:0" aria-hidden="true"></span>
+            <span class="paso__numero paso__numero--granate en-lienzo" style="--x:622.5; --y:611.5" aria-hidden="true">2</span>
+          </li>
+          <li>
+            <article class="nota nota--paso en-lienzo" style="--x:886.7; --y:286.6; --w:359.1; --h:225.8; --giro:-2">
+              <p class="paso__anio" data-editar="anio">[ AÑO ]</p>
+              <p class="paso__rol" data-editar="rol">[ Rol / Grupo ]</p>
+              <p class="paso__texto" data-editar="que-hiciste">Contá qué hiciste.</p>
+            </article>
+            <span class="cinta cinta--verde en-lienzo" style="--x:996.5; --y:263; --w:135; --h:48; --giro:-3" aria-hidden="true"></span>
+            <span class="paso__numero paso__numero--negro en-lienzo" style="--x:1022.5; --y:562.5" aria-hidden="true">3</span>
+          </li>
+          <li>
+            <article class="nota nota--paso en-lienzo" style="--x:1286.7; --y:726.6; --w:359.1; --h:225.8; --giro:2">
+              <p class="paso__anio" data-editar="anio">[ AÑO ]</p>
+              <p class="paso__rol" data-editar="rol">[ Rol / Grupo ]</p>
+              <p class="paso__texto" data-editar="que-hiciste">Contá qué hiciste.</p>
+            </article>
+            <span class="cinta cinta--beige en-lienzo" style="--x:1404; --y:707; --w:133; --h:41; --giro:0" aria-hidden="true"></span>
+            <span class="paso__numero paso__numero--beige en-lienzo" style="--x:1422.5; --y:608.5" aria-hidden="true">4</span>
+          </li>
+        </ol>
+
+        <figure class="polaroid polaroid--mitad en-lienzo" style="--x:1609.2; --y:148.3; --w:234; --h:445.7; --giro:4; --arriba:11; --costados:10; --abajo:53">
+          <img src="imagenes/foto-escenario.jpg" alt="Matías hablando con un micrófono en un escenario decorado" width="1172" height="2094">
+          <figcaption>[ evento ]</figcaption>
+        </figure>
+        <figure class="polaroid polaroid--mitad en-lienzo" style="--x:1635; --y:841.65; --w:222.4; --h:260.4; --giro:-4; --arriba:11; --costados:11; --abajo:53">
+          <img src="imagenes/foto-salon.jpg" alt="Un grupo de chicos y chicas en un salón decorado con banderines" width="920" height="899">
+          <figcaption>[ grupo ]</figcaption>
+        </figure>
+
+        <p class="pie pie--claro en-lienzo" style="--x:96; --y:1110">MATIAS OJMAN · PORTFOLIO</p>
+        <a class="numero numero--carmesi en-lienzo" href="#momentos" style="--x:1784; --y:1064" aria-label="Siguiente: Momentos">03</a>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         04 · MOMENTOS
+         ===================================================================== -->
+    <section class="diapositiva" id="momentos" data-fondo="beige" aria-labelledby="titulo-momentos">
+      <div class="lienzo">
+        <h2 class="titulo titulo--granate titulo--chico en-lienzo" id="titulo-momentos" style="--x:96; --y:53; --giro:-1">Momentos</h2>
+        <p class="momentos__pista en-lienzo" style="--x:560; --y:103">[ completá con tus mejores recuerdos ]</p>
+
+        <figure class="polaroid en-lienzo" style="--x:79.6; --y:186.3; --w:693; --h:515; --giro:-2">
+          <img src="imagenes/foto-pasillo.jpg" alt="Matías con un grupo grande de chicos festejando en un pasillo" width="1600" height="1044">
+          <figcaption data-editar="lugar">[ lugar · año ]</figcaption>
+        </figure>
+        <figure class="polaroid polaroid--mitad en-lienzo" style="--x:826.3; --y:153; --w:586.4; --h:533.7; --giro:2">
+          <img src="imagenes/foto-disfraces.jpg" alt="Matías con un grupo de chicas disfrazadas en una actividad" width="1520" height="1230">
+          <figcaption data-editar="lugar">[ lugar · año ]</figcaption>
+        </figure>
+        <figure class="polaroid polaroid--mitad en-lienzo" style="--x:1466.4; --y:133; --w:359.7; --h:676.4; --giro:-3">
+          <img src="imagenes/foto-escenario.jpg" alt="Matías hablando con un micrófono en un escenario decorado" width="1172" height="2094">
+          <figcaption data-editar="lugar">[ lugar · año ]</figcaption>
+        </figure>
+        <figure class="polaroid polaroid--mitad en-lienzo" style="--x:119.6; --y:713; --w:519.7; --h:404.4; --giro:2">
+          <img src="imagenes/foto-abrazo.jpg" alt="Matías disfrazado, sonriendo y abrazando a dos nenas" width="1600" height="1049">
+          <figcaption data-editar="lugar">[ lugar · año ]</figcaption>
+        </figure>
+        <figure class="polaroid polaroid--mitad en-lienzo" style="--x:866.3; --y:685.35; --w:346.4; --h:393.7; --giro:-3; --arriba:14; --abajo:66">
+          <img src="imagenes/foto-salon.jpg" alt="Un grupo de chicos y chicas en un salón decorado con banderines" width="920" height="899">
+          <figcaption data-editar="lugar">[ lugar · año ]</figcaption>
+        </figure>
+
+        <ul class="palabras palabras--momentos" aria-label="Lo que me deja ser madrij">
+          <li class="palabra palabra--verde en-lienzo" style="--x:1249; --y:757; --giro:-3">LÍDER</li>
+          <li class="palabra palabra--verde en-lienzo" style="--x:1238; --y:850; --giro:-3">CREATIVIDAD</li>
+          <li class="palabra palabra--carmesi en-lienzo" style="--x:1375; --y:967; --giro:2">CRECER</li>
+          <li class="palabra palabra--negro en-lienzo" style="--x:933; --y:1099; --giro:1">ALEGRÍA</li>
+        </ul>
+
+        <a class="numero numero--verde en-lienzo" href="#me-mueve" style="--x:1784; --y:1064" aria-label="Siguiente: Lo que me mueve">04</a>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         05 · LO QUE ME MUEVE
+         ===================================================================== -->
+    <section class="diapositiva" id="me-mueve" data-fondo="negro" aria-labelledby="titulo-me-mueve">
+      <div class="lienzo">
+        <h2 class="titulo en-lienzo" id="titulo-me-mueve" style="--x:111; --y:64; --giro:-1; --tam:79.4">Lo que me mueve</h2>
+
+        <ul class="cartas" aria-label="Mis valores y qué significan">
+          <li class="carta carta--respeto en-lienzo" style="--x:106.6; --y:253.3; --w:313.8; --h:665.8; --giro:-1.5">
+            <h3 class="carta__titulo">respeto</h3>
+            <p class="carta__pregunta">Qué significa para mí:</p>
+            <p class="carta__respuesta" data-editar="respeto"></p>
+            <p class="carta__color">#039632</p>
+          </li>
+          <li class="carta carta--confianza en-lienzo" style="--x:454.5; --y:287.8; --w:314; --h:666; --giro:1.5">
+            <h3 class="carta__titulo">confianza</h3>
+            <p class="carta__pregunta">Qué significa para mí:</p>
+            <p class="carta__respuesta" data-editar="confianza"></p>
+            <p class="carta__color">#027025</p>
+          </li>
+          <li class="carta carta--diversion en-lienzo" style="--x:801.5; --y:252.2; --w:316; --h:668; --giro:-1.5">
+            <h3 class="carta__titulo">diversion</h3>
+            <p class="carta__pregunta">Qué significa para mí:</p>
+            <p class="carta__respuesta" data-editar="diversion"></p>
+            <p class="carta__color">#1E1E1E</p>
+          </li>
+          <li class="carta carta--empatia en-lienzo" style="--x:1150.5; --y:287.8; --w:314; --h:666; --giro:1.5">
+            <h3 class="carta__titulo">empatía</h3>
+            <p class="carta__pregunta">Qué significa para mí:</p>
+            <p class="carta__respuesta" data-editar="empatia"></p>
+            <p class="carta__color">#700228</p>
+          </li>
+          <li class="carta carta--comunidad en-lienzo" style="--x:1498.6; --y:253.3; --w:313.8; --h:665.8; --giro:-1.5">
+            <h3 class="carta__titulo">comunidad</h3>
+            <p class="carta__pregunta">Qué significa para mí:</p>
+            <p class="carta__respuesta" data-editar="comunidad"></p>
+            <p class="carta__color">#B50442</p>
+          </li>
+        </ul>
+
+        <ul class="palabras" aria-label="Lo que me deja ser madrij">
+          <li class="palabra palabra--verde en-lienzo" style="--x:118; --y:1060; --giro:0">LÍDER</li>
+          <li class="palabra palabra--verde-oscuro en-lienzo" style="--x:385; --y:1051; --giro:-2">CREATIVIDAD</li>
+          <li class="palabra palabra--blanco en-lienzo" style="--x:907; --y:1064; --giro:1">ALEGRÍA</li>
+          <li class="palabra palabra--carmesi en-lienzo" style="--x:1239; --y:1053; --giro:-1">CRECER</li>
+        </ul>
+
+        <a class="numero numero--verde en-lienzo" href="#hablamos" style="--x:1784; --y:1064" aria-label="Siguiente: ¿Hablamos?">05</a>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         06 · ¿HABLAMOS?
+         ===================================================================== -->
+    <section class="diapositiva" id="hablamos" data-fondo="granate" aria-labelledby="titulo-hablamos">
+      <div class="lienzo">
+        <svg class="dibujo en-lienzo" style="--x:86; --y:87; --w:169.4; --h:126.7; color:#E5D7C9" aria-hidden="true"><use href="#corona"/></svg>
+        <h2 class="titulo titulo--grande en-lienzo" id="titulo-hablamos" style="--x:105; --y:255; --giro:-2">¿Hablamos?</h2>
+        <p class="hablamos__lema en-lienzo" style="--x:119; --y:427; --giro:-2">Escuchar · Acompañar · Motivar</p>
+        <p class="hablamos__lema en-lienzo" style="--x:119; --y:480; --giro:-2">Construir juntos</p>
+
+        <figure class="polaroid en-lienzo" style="--x:119.7; --y:573; --w:533; --h:491; --giro:-3">
+          <img src="imagenes/foto-disfraces.jpg" alt="Matías con un grupo de chicas disfrazadas en una actividad" width="1520" height="1230">
+          <figcaption data-editar="foto-favorita">[ tu foto favorita ]</figcaption>
+        </figure>
+
+        <article class="nota nota--contacto en-lienzo" style="--x:1066.7; --y:213.3; --w:719.1; --h:625.8; --giro:2" aria-labelledby="titulo-canales">
+          <h3 class="nota__titulo nota__titulo--contacto en-tarjeta" id="titulo-canales" style="--x:36; --y:47">CANALES DE CONTACTO</h3>
+          <ul class="canales">
+            <li style="--y:113"><span class="canal__icono canal__icono--email" aria-hidden="true">✉️</span><a class="canal__dato" href="mailto:tu@email.com" data-editar="email">[ tu@email.com ]</a></li>
+            <li style="--y:231"><span class="canal__icono canal__icono--instagram" aria-hidden="true">IG</span><a class="canal__dato" href="https://instagram.com/" data-editar="instagram">[ @tu_instagram ]</a></li>
+            <li style="--y:348"><span class="canal__icono canal__icono--telefono" aria-hidden="true">☎️</span><a class="canal__dato" href="tel:+5491100000000" data-editar="telefono">[ +54 9 11 0000 0000 ]</a></li>
+            <li style="--y:466"><span class="canal__icono canal__icono--otro" aria-hidden="true">+</span><a class="canal__dato" href="#" data-editar="otra-red">[ otra red / link ]</a></li>
+          </ul>
+        </article>
+        <span class="cinta cinta--verde en-lienzo" style="--x:1371; --y:193; --w:133; --h:42; --giro:-0.5" aria-hidden="true"></span>
+
+        <svg class="dibujo hablamos__sonrisa en-lienzo" style="--x:1632; --y:120; --w:130; --h:110.5; color:#E5D7C9" aria-hidden="true"><use href="#sonrisa"/></svg>
+
+        <ul class="valores valores--contacto" aria-label="Mis valores">
+          <li class="etiqueta etiqueta--respeto en-lienzo" style="--x:1066.6; --y:919.8; --w:230.6; --h:65.8; --giro:-3">respeto</li>
+          <li class="etiqueta etiqueta--confianza en-lienzo" style="--x:1313.2; --y:926.7; --w:244.1; --h:65.8; --giro:2">confianza</li>
+          <li class="etiqueta etiqueta--diversion en-lienzo" style="--x:1573.2; --y:919.7; --w:217.7; --h:66; --giro:-2">empatía</li>
+        </ul>
+
+        <p class="pie pie--claro pie--minuscula en-lienzo" style="--x:106; --y:1114">hecho con mucha alegría</p>
+        <a class="numero numero--verde en-lienzo" href="#portada" style="--x:1784; --y:1064" aria-label="Volver al principio">06</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="interacciones.js" defer></script>
+</body>
+</html>
