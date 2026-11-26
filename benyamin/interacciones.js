@@ -217,19 +217,18 @@
         const boton = document.createElement('button');
         boton.type = 'button';
         boton.className = 'ficha__foto';
+        // cada foto se ve con su forma (vertical u horizontal), sin recortarla
+        if (foto.getAttribute('width') && foto.getAttribute('height')) boton.style.aspectRatio = `${foto.getAttribute('width')} / ${foto.getAttribute('height')}`;
         boton.setAttribute('aria-label', segunIdioma(`Ampliar: ${foto.alt}`, `Enlarge: ${foto.alt}`));
         boton.append(foto.cloneNode(true));
         boton.addEventListener('click', () => ampliarFoto(foto.currentSrc || foto.src, foto.alt));
         return boton;
       }));
     } else {
-      lugarFotos.replaceChildren(...[1, 2, 3].map((numero) => {
-        const lugar = document.createElement('div');
-        lugar.className = 'ficha__foto ficha__foto--vacia';
-        lugar.innerHTML = `<svg class="borde-punteado" aria-hidden="true"><rect width="100%" height="100%" rx="16"/></svg><span>[ ${segunIdioma('Foto', 'Photo')} ${numero} ]</span>`;
-        return lugar;
-      }));
+      lugarFotos.replaceChildren();
     }
+    // Si el proyecto todavía no tiene fotos, la sección "Fotos" no se muestra
+    ficha.querySelector('.ficha__galeria').hidden = fotos.length === 0;
     ficha.querySelector('[data-ficha-posicion]').textContent = `${indice + 1} / ${tarjetas.length}`;
     fichaActual = indice;
   }
@@ -260,6 +259,13 @@
     imagenGrande.alt = descripcion;
     if (!fotoGrande.open) fotoGrande.showModal();
   }
+
+  // Fotos sueltas de la página que se ven en grande al tocarlas
+  document.addEventListener('click', (evento) => {
+    const boton = evento.target.closest('[data-ampliar]');
+    const foto = boton && boton.querySelector('img');
+    if (foto) ampliarFoto(foto.currentSrc || foto.src, foto.alt);
+  });
 
   // Abrir: tocando la tarjeta, "[ ver más ]" o cualquier [data-abrir-proyecto]
   document.addEventListener('click', (evento) => {

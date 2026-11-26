@@ -18,8 +18,9 @@
    8. 04 · Momentos
    9. 05 · Lo que me mueve
    10. 06 · ¿Hablamos?
-   11. Celular (una columna)
-   12. Movimiento reducido
+   11. Movimiento e interacciones
+   12. Celular (una columna)
+   13. Movimiento reducido
    ========================================================================== */
 
 
@@ -34,12 +35,13 @@
   --granate: #700228;
   --carmesi: #B50442;
   --blanco: #FFFFFF;
-  --gris-texto: #6B6157;
   --sombra: 6px 8px 0 rgba(0, 0, 0, 0.14);   /* sombra "de papel": sólida, sin difuminar */
 
-  --fuente-titulos: 'Fuzzy Bubbles', 'Comic Sans MS', ui-rounded, cursive;
-  --fuente-mano: 'Patrick Hand', 'Comic Sans MS', cursive;
-  --fuente-etiquetas: 'Fredoka', ui-rounded, system-ui, sans-serif;
+  --texto-papel: rgba(74, 64, 54, 0.7);   /* texto escrito sobre las notas */
+
+  /* El Figma usa Jua en todo. Jua no trae letras con tilde: el navegador las
+     toma de la fuente de respaldo, igual que hace el Figma. */
+  --fuente: 'Jua', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
 
   --escala: 1;   /* la calcula interacciones.js */
 }
@@ -54,7 +56,7 @@ body {
   margin: 0;
   background: var(--beige);
   color: var(--negro);
-  font-family: var(--fuente-mano);
+  font-family: var(--fuente);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -113,13 +115,13 @@ a { color: inherit; text-decoration: none; }
 
 /* ---- Títulos grandes ---- */
 .titulo {
-  font: 700 calc(var(--tam, 84) * 1px)/1 var(--fuente-titulos);
+  font: 400 calc(var(--tam, 84) * 1px)/1 var(--fuente);
   color: var(--blanco);
 }
 .titulo--verde { color: var(--verde); }
 .titulo--granate { color: var(--granate); }
-.titulo--chico { font-size: 60px; }
-.titulo--grande { font-size: 100px; }
+.titulo--chico { font-size: 70px; }
+.titulo--grande { font-size: 112px; }
 
 /* ---- Foto tipo polaroid: marco blanco, más ancho abajo ---- */
 .polaroid {
@@ -138,27 +140,28 @@ a { color: inherit; text-decoration: none; }
   padding-top: 10px;
   display: grid;
   place-items: center;
-  font: 400 18.5px/1 var(--fuente-mano);
-  color: #555049;
+  font: 400 18px/1 var(--fuente);
+  color: #6E6256;
 }
 
 /* ---- Etiqueta de valor (cinta con la punta cortada en zigzag) ---- */
 .etiqueta {
   display: grid;
   place-items: center;
-  padding-bottom: 6px;
+  padding-bottom: 0;
   background: var(--color);
   clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 26%, calc(100% - 8px) 50%, 100% 74%, calc(100% - 6px) 100%, 0 100%);
-  font: 700 22px/1 var(--fuente-titulos);
+  font: 400 26px/1 var(--fuente);
   color: var(--blanco);
 }
-.valores--grandes .etiqueta { font-size: 28.2px; }
-.valores--contacto .etiqueta { font-size: 24px; }
+.valores--grandes .etiqueta { font-size: 32px; padding-bottom: 12px; }
+.valores--contacto .etiqueta { font-size: 28px; padding-bottom: 10px; }
 .etiqueta--respeto { --color: var(--verde); }
 .etiqueta--confianza { --color: var(--verde-oscuro); }
 .etiqueta--diversion { --color: var(--negro); }
 .etiqueta--empatia { --color: var(--granate); }
 .etiqueta--comunidad { --color: var(--carmesi); }
+.etiqueta--texto-corrido { padding-left: 10px; }
 
 /* ---- Cinta adhesiva (semitransparente) ---- */
 .cinta { background: var(--color); opacity: 0.85; }
@@ -176,8 +179,7 @@ a { color: inherit; text-decoration: none; }
 }
 .nota--beige { background: var(--beige); }
 .nota__titulo {
-  font: 500 19px/1 var(--fuente-etiquetas);
-  letter-spacing: 1.5px;
+  font: 400 20px/1 var(--fuente);
   color: var(--granate);
 }
 
@@ -188,8 +190,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ---- Lista "· ESCUCHAR · ACOMPAÑAR…" ---- */
-.lista-madrij li { font: 400 26.5px/1 var(--fuente-mano); color: var(--blanco); }
-.tarjeta-verde .lista-madrij li { font-size: 24.5px; }
+.lista-madrij li { font: 400 26px/1 var(--fuente); color: var(--blanco); }
+.ser-madrij .lista-madrij li { font-size: 24px; }
 
 /* ---- Número de pantalla (círculo de abajo a la derecha) ---- */
 .numero {
@@ -197,10 +199,10 @@ a { color: inherit; text-decoration: none; }
   height: 90px;
   display: grid;
   place-items: center;
-  padding-bottom: 8px;
+  padding-bottom: 12px;
   border-radius: 50%;
   background: var(--color);
-  font: 700 25px/1 var(--fuente-titulos);
+  font: 400 30px/1 var(--fuente);
   color: var(--blanco);
   transition: scale .25s ease;
 }
@@ -208,68 +210,59 @@ a { color: inherit; text-decoration: none; }
 .numero--carmesi { --color: var(--carmesi); }
 .numero--verde { --color: var(--verde); }
 
-/* ---- Palabras sueltas (LÍDER, CREATIVIDAD…) ---- */
-.palabra { font: 400 52.5px/1 var(--fuente-mano); }
-.palabra--verde { color: var(--verde); }
-.palabra--verde-oscuro { color: var(--verde-oscuro); }
-.palabra--carmesi { color: var(--carmesi); }
-.palabra--negro { color: var(--negro); }
-.palabra--blanco { color: var(--blanco); }
-.palabras--momentos .palabra { font-size: 60px; }
-.palabras--momentos .palabra--carmesi { font-size: 64px; }
-.palabras--momentos .palabra--negro { font-size: 50px; }
 
 /* ---- Pie "MATIAS OJMAN · PORTFOLIO" ---- */
-.pie { font: 400 18px/1 var(--fuente-mano); color: var(--negro); }
+.pie { font: 400 18px/1 var(--fuente); color: rgba(30, 30, 30, 0.75); }
 .pie--claro { color: var(--blanco); }
 
 
 /* ==========================================================================
    5. 01 · PORTADA
    ========================================================================== */
-.portada__nombre { font: 700 76px/1 var(--fuente-titulos); color: var(--blanco); }
-.portada__subtitulo { font: 400 40px/1 var(--fuente-mano); color: var(--beige); }
-.portada__barra { border-radius: 4px; background: var(--beige); }
-.portada__rol { font: 400 22px/1 var(--fuente-mano); color: var(--beige); }
-.portada__lema { font: 700 36px/1 var(--fuente-titulos); color: var(--granate); }
+.portada__nombre { font: 400 84px/1 var(--fuente); color: var(--blanco); }
+.portada__subtitulo { font: 400 40px/1 var(--fuente); color: var(--beige); }
+.portada__lema { font: 400 44px/1 var(--fuente); color: var(--granate); }
 
 
 /* ==========================================================================
    6. 02 · HOLA, SOY MATIAS
    ========================================================================== */
-.nota__titulo--contacto { letter-spacing: 0; }
+.nota__titulo--contacto { font-size: 20px; }
 .nota__renglones {
-  height: calc(var(--renglones) * 45.33px);
+  height: calc(var(--renglones) * 45.33px + 2px);
   background: repeating-linear-gradient(to bottom, transparent 0 43.8px, rgba(30, 30, 30, 0.3) 43.8px 45.33px);
   white-space: normal;
 }
 .nota__renglones p {
-  padding-top: 7px;
-  font: 400 22.3px/45.33px var(--fuente-mano);
-  color: var(--gris-texto);
+  margin-top: 2px;   /* el texto queda apoyado arriba de cada renglón */
+  font: 400 22px/46.42px var(--fuente);
+  color: var(--texto-papel);
+  white-space: nowrap;   /* cada renglón es una línea, como en el Figma */
 }
-.ser-madrij__titulo { font: 700 32.5px/1 var(--fuente-titulos); color: var(--blanco); }
-.mis-valores { font: 400 30px/1 var(--fuente-mano); color: var(--negro); }
+.ser-madrij__titulo { font: 400 36px/1 var(--fuente); color: var(--blanco); }
 
 
 /* ==========================================================================
    7. 03 · MI CAMINO
    ========================================================================== */
-.camino__subtitulo { font: 400 44px/1 var(--fuente-mano); color: var(--beige); }
+.camino__subtitulo { font: 400 44px/1 var(--fuente); color: var(--beige); }
 .camino__linea { fill: none; stroke: var(--blanco); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0 15.94; }
 .camino__conector { fill: none; stroke: var(--blanco); stroke-width: 3; stroke-dasharray: 6 5; }
 
 .nota--paso { padding: 43px 38px 0; }
-.paso__anio { font: 400 22.8px/1 var(--fuente-mano); color: var(--granate); }
+.paso__anio { font: 400 20px/1 var(--fuente); color: var(--granate); }
 .paso__rol, .paso__texto {
-  width: 287px;
+  width: 291px;
   padding-bottom: 8px;
   border-bottom: 1.5px solid rgba(30, 30, 30, 0.3);
-  font: 400 20.5px/1 var(--fuente-mano);
-  color: var(--gris-texto);
+  font: 400 20px/26px var(--fuente);
+  color: var(--texto-papel);
 }
 .paso__rol { margin-top: 31px; }
-.paso__texto { margin-top: 20px; }
+.paso__texto { margin-top: 10px; }
+.paso__texto--ancho { width: 303px; }
+.nota--paso-juntos .paso__rol { margin-top: 17px; }   /* en el Figma esta nota tiene los renglones más juntos */
+.nota--paso-juntos .paso__texto { margin-top: 12px; }
 
 .paso__numero {
   width: 88px;
@@ -280,7 +273,7 @@ a { color: inherit; text-decoration: none; }
   border: 4.5px solid var(--blanco);
   border-radius: 50%;
   background: var(--color);
-  font: 700 28px/1 var(--fuente-titulos);
+  font: 400 32px/1 var(--fuente);
   color: var(--blanco);
 }
 .paso__numero--carmesi { --color: var(--carmesi); }
@@ -290,9 +283,8 @@ a { color: inherit; text-decoration: none; }
 
 
 /* ==========================================================================
-   8. 04 · MOMENTOS
+   8. 04 · MOMENTOS (sólo fotos: usan las piezas comunes)
    ========================================================================== */
-.momentos__pista { font: 400 24px/1 var(--fuente-mano); color: var(--granate); }
 
 
 /* ==========================================================================
@@ -302,52 +294,47 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 62px 30px 0;
+  padding: 57px 30px 0;
   border-radius: 12px;
   background: var(--color);
   white-space: normal;
 }
 .carta--respeto { --color: var(--verde); }
 .carta--confianza { --color: var(--verde-oscuro); }
-.carta--diversion { --color: var(--negro); box-shadow: inset 0 0 0 2px var(--blanco); }
+.carta--diversion { --color: var(--negro); box-shadow: inset 0 0 0 2px var(--blanco); }   /* borde blanco */
 .carta--empatia { --color: var(--granate); }
 .carta--comunidad { --color: var(--carmesi); }
 
 .carta__titulo {
   width: 234px;
   padding-bottom: 32px;
-  border-bottom: 4px solid rgba(255, 255, 255, 0.6);
+  border-bottom: 5.33px solid rgba(255, 255, 255, 0.6);
   text-align: center;
-  font: 700 37.5px/1 var(--fuente-titulos);
+  font: 400 44px/1 var(--fuente);
   color: var(--blanco);
 }
 .carta__pregunta {
   align-self: stretch;
-  margin-top: 45px;
-  font: 400 18px/1 var(--fuente-mano);
-  color: var(--blanco);
+  margin-top: 41px;
+  font: 400 18px/1 var(--fuente);
+  color: rgba(255, 255, 255, 0.85);
 }
-/* Renglones para escribir */
 .carta__respuesta {
   align-self: stretch;
-  height: calc(6 * 56px);
-  margin-top: 13px;
-  background: repeating-linear-gradient(to bottom, transparent 0 54px, rgba(255, 255, 255, 0.42) 54px 56px);
-  font: 400 21px/56px var(--fuente-mano);
+  margin-top: 43px;
+  padding: 0 6px;
+  font: 400 26px/1.29 var(--fuente);
   color: var(--blanco);
 }
-.carta__color {
-  margin-top: auto;
-  margin-bottom: 34px;
-  font: 400 20.5px/1 var(--fuente-mano);
-  color: var(--blanco);
-}
+/* en el Figma, el texto de algunas cartas ocupa un poco más de ancho */
+.carta--confianza .carta__respuesta { margin-top: 36px; }
+.carta--empatia .carta__respuesta, .carta--comunidad .carta__respuesta { margin-left: -10px; margin-right: -16px; }
 
 
 /* ==========================================================================
    10. 06 · ¿HABLAMOS?
    ========================================================================== */
-.hablamos__lema { font: 400 30.3px/1 var(--fuente-mano); color: var(--beige); }
+.hablamos__lema { font: 400 30px/1 var(--fuente); color: var(--beige); }
 
 .nota--contacto { box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.2); }
 .canales li {
@@ -375,25 +362,147 @@ a { color: inherit; text-decoration: none; }
   flex: none;
   border-radius: 50%;
   background: var(--color);
-  font: 400 26px/1 var(--fuente-etiquetas);
+  font: 400 26px/1 var(--fuente);
   color: var(--blanco);
 }
 .canal__icono--email { --color: var(--verde); font-size: 22px; }
-.canal__icono--instagram { --color: var(--verde-oscuro); font: 700 22px/1 var(--fuente-titulos); }
+.canal__icono--instagram { --color: var(--verde-oscuro); font: 400 24px/1 var(--fuente); }
 .canal__icono--telefono { --color: var(--carmesi); font-size: 22px; }
 .canal__icono--otro { --color: var(--negro); }
-.canal__dato { font: 400 26px/1 var(--fuente-mano); color: #2B2B2B; }
+.canal__dato { translate: 0 -7px; font: 400 26px/1 var(--fuente); color: #4A4036; }
 .canal__dato:hover { color: var(--carmesi); }
 
 
 /* ==========================================================================
-   11. CELULAR
+   11. MOVIMIENTO E INTERACCIONES
+   Las piezas entran al llegar a cada pantalla y reaccionan al mouse.
+   Al terminar de entrar, cada pantalla queda igual al Figma.
+   ========================================================================== */
+.polaroid { cursor: zoom-in; }
+.etiqueta[role="link"], .tarjeta__sonrisa { cursor: pointer; }
+.carta--diversion { --borde-interno: inset 0 0 0 2px var(--blanco); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- entrada de cada pantalla ---- */
+  .con-js .entra { opacity: 0; }
+  .con-js .en-pantalla .entra {
+    opacity: 1;
+    animation: var(--animacion) 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--orden, 0) * 70ms + 80ms);
+  }
+  [data-entrada="subir"] { --animacion: entrar-subiendo; }
+  [data-entrada="caer"] { --animacion: entrar-cayendo; }
+  [data-entrada="desplegar"] { --animacion: entrar-desplegando; }
+  [data-entrada="saltar"] { --animacion: entrar-saltando; }
+  [data-entrada="pegar"] { --animacion: entrar-pegando; }
+  [data-entrada="dibujar"] { --animacion: entrar-dibujando; }
+  .con-js .en-pantalla [data-entrada="dibujar"] { animation-duration: 1.8s; animation-timing-function: ease-in-out; }
+
+  /* ---- al pasar el mouse: las cosas se enderezan y se levantan ---- */
+  .polaroid, .carta, .nota--paso, .etiqueta, .tarjeta__sonrisa, .numero {
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease, scale 0.25s ease;
+  }
+  .nota--paso.levantada {
+    z-index: 4;
+    transform: rotate(calc(var(--giro, 0) * -1deg)) translateY(-12px);
+    box-shadow: 10px 20px 0 rgba(0, 0, 0, 0.16);
+  }
+  .con-js .en-pantalla .carta.destacada { z-index: 3; animation: carta-destacada 1.9s ease; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .polaroid:hover, .polaroid:focus-visible {
+    z-index: 5;
+    transform: rotate(calc(var(--giro, 0) * -1deg)) translateY(-8px) scale(1.04);
+    box-shadow: 12px 20px 0 rgba(0, 0, 0, 0.12);
+  }
+  .carta:hover {
+    z-index: 3;
+    transform: rotate(calc(var(--giro, 0) * -1deg)) translateY(-14px);
+    box-shadow: var(--borde-interno, 0 0 #0000), 0 24px 0 rgba(0, 0, 0, 0.28);
+  }
+  .nota--paso:hover {
+    z-index: 4;
+    transform: rotate(calc(var(--giro, 0) * -1deg)) translateY(-12px);
+    box-shadow: 10px 20px 0 rgba(0, 0, 0, 0.16);
+  }
+  .etiqueta[role="link"]:hover, .etiqueta[role="link"]:focus-visible { transform: rotate(calc(var(--giro, 0) * -1deg)) scale(1.07); }
+  .tarjeta__sonrisa:hover { transform: rotate(-10deg) scale(1.18); }
+  .dibujo:not(.tarjeta__sonrisa):hover { animation: menear 0.6s ease; }
+  .paso__numero { cursor: pointer; transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .paso__numero:hover { scale: 1.15; }
+}
+
+@keyframes entrar-subiendo { from { opacity: 0; translate: 0 40px; } }
+@keyframes entrar-cayendo { from { opacity: 0; translate: 0 -80px; transform: rotate(-8deg) scale(1.08); } }
+@keyframes entrar-desplegando { from { opacity: 0; transform: scaleX(0.15); } }
+@keyframes entrar-saltando {
+  0% { opacity: 0; transform: scale(0.3); }
+  65% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes entrar-pegando { from { opacity: 0; transform: scale(1.7) rotate(-10deg); } }
+@keyframes entrar-dibujando { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes menear { 25% { transform: rotate(-8deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } }
+@keyframes carta-destacada {
+  0%, 100% { transform: none; }
+  20%, 70% { transform: rotate(calc(var(--giro, 0) * -1deg)) translateY(-18px) scale(1.05); box-shadow: var(--borde-interno, 0 0 #0000), 0 0 0 5px var(--blanco), 0 28px 0 rgba(0, 0, 0, 0.3); }
+}
+
+/* ---- foto en grande (con marco de polaroid) ---- */
+.visor {
+  max-width: 94vw;
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  cursor: zoom-out;
+}
+.visor::backdrop { background: rgba(20, 16, 12, 0.82); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.visor img {
+  max-width: 92vw;
+  max-height: 84vh;
+  border: 14px solid var(--blanco);
+  border-bottom-width: 56px;
+  border-radius: 6px;
+  box-shadow: 12px 16px 0 rgba(0, 0, 0, 0.25);
+}
+.visor__cerrar {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--carmesi);
+  font: 400 16px/1 var(--fuente);
+  color: var(--blanco);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visor[open] { animation: visor-entra 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+}
+@keyframes visor-entra { from { opacity: 0; transform: scale(0.9) rotate(-3deg); } }
+
+/* ---- confeti de la carita ---- */
+.confeti {
+  position: fixed;
+  z-index: 100;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+
+/* ==========================================================================
+   12. CELULAR
    El Figma es para pantallas anchas: en el celular cada pantalla pasa a una
    columna con las mismas piezas (tarjetas, polaroids, etiquetas, colores).
    ========================================================================== */
 @media (max-width: 900px), (max-aspect-ratio: 4/5) {
   html { scroll-snap-type: none; }
-  .diapositiva { height: auto; overflow: visible; padding: 56px 20px 44px; }
+  .diapositiva { height: auto; overflow: visible; overflow-x: clip; padding: 56px 20px 44px; }   /* nada se sale de costado */
 
   /* el lienzo deja de ser un frame fijo: dos columnas, casi todo ocupa las dos */
   .lienzo {
@@ -446,8 +555,6 @@ a { color: inherit; text-decoration: none; }
 
   .nota { height: auto; padding: 24px 22px 26px; }
 
-  .palabras { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; }
-  .palabra, .palabras--momentos .palabra, .palabras--momentos .palabra--carmesi, .palabras--momentos .palabra--negro { font-size: 34px; }
 
   /* 01 · portada */
   .portada__tarjeta { padding-bottom: 90px; }
@@ -455,20 +562,18 @@ a { color: inherit; text-decoration: none; }
   .portada__nombre { font-size: clamp(38px, 11vw, 54px); }
   .portada__subtitulo { font-size: 26px; }
   .portada__lista { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin-top: 4px; }
-  .portada__barra { width: 60%; height: 6px; margin-top: 8px; }
-  .portada__rol { font-size: 18px; }
-  .portada__lema { font-size: 26px; }
+      .portada__lema { font-size: 26px; }
 
   /* 02 · hola */
   .nota__renglones { width: auto; height: auto; min-height: calc(6 * 45.33px); margin-top: 6px; }
   .nota__renglones p { font-size: 20px; }
   .nota__renglones br { display: none; }
+  .nota__renglones p { white-space: normal; }
   .ser-madrij { padding-bottom: 80px; }
   .ser-madrij .lista-madrij { display: grid; gap: 14px; }
   .ser-madrij__titulo { font-size: 30px; }
   .ser-madrij .tarjeta__sonrisa { width: 64px; height: 54px; }
-  .mis-valores { margin-bottom: -10px; }
-
+  
   /* 03 · mi camino: línea de tiempo vertical */
   .camino__subtitulo { margin-top: -12px; font-size: 32px; }
   .camino__lista { position: relative; display: grid; gap: 22px; }
@@ -485,11 +590,7 @@ a { color: inherit; text-decoration: none; }
   .nota--paso { padding: 20px 20px 22px; }
   .paso__rol, .paso__texto { width: auto; }
   .paso__rol { margin-top: 18px; }
-  .paso__texto { margin-top: 14px; }
-
-  /* 04 · momentos */
-  .momentos__pista { margin-top: -12px; font-size: 19px; }
-
+  .paso__texto { margin-top: 14px; }  
   /* 05 · lo que me mueve: las cartas se deslizan de costado */
   .cartas {
     display: flex;
@@ -502,13 +603,11 @@ a { color: inherit; text-decoration: none; }
   }
   .cartas::-webkit-scrollbar { display: none; }
   .carta { flex: 0 0 min(78%, 320px); padding-top: 40px; scroll-snap-align: center; }
-  .carta__color { margin-top: 26px; }
 
   /* 06 · ¿hablamos? */
   .titulo--grande { font-size: clamp(48px, 14vw, 72px); }
   .hablamos__lema { font-size: 24px; margin-top: -10px; }
   .hablamos__lema + .hablamos__lema { margin-top: -18px; }
-  .hablamos__sonrisa { justify-self: end; margin: -8px 8px -6px 0; }
   .canales { display: grid; gap: 16px; margin-top: 18px; }
   .canales li { position: relative; left: auto; top: auto; gap: 14px; padding-bottom: 14px; border-bottom: 1.5px solid rgba(30, 30, 30, 0.25); }
   .canales li::after { display: none; }
@@ -522,7 +621,7 @@ a { color: inherit; text-decoration: none; }
 
 
 /* ==========================================================================
-   12. MOVIMIENTO REDUCIDO
+   13. MOVIMIENTO REDUCIDO
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

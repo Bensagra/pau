@@ -6,7 +6,7 @@ Dos portfolios en el mismo repo, cada uno en su carpeta e independiente
 | Carpeta | Estado |
 | --- | --- |
 | [`benyamin/`](benyamin/) | Listo, con contenido real. Faltan fotos (ver abajo). |
-| [`matias/`](matias/) | Armado igual al Figma (6 pantallas). Falta completar textos y datos (ver abajo). |
+| [`matias/`](matias/) | Igual al Figma, con todo el contenido real. Sólo falta "[ tu nombre · edad ]" (también falta en el Figma). |
 
 ## Ver en local
 
@@ -117,10 +117,10 @@ en la pantalla de la frase y tiene que quedar ahí.
 
 ### Contenido pendiente
 
-- 3 fotos para "Liderazgo & ORT": equipo de LAIKA, un evento, ORT.
-- Fotos de cada proyecto para su ficha. Van en `imagenes/proyectos/<proyecto>/`
+- Fotos de los proyectos (sólo LAIKA tiene: obra, Community Meetup y stand). Van en `imagenes/proyectos/<proyecto>/`
   y se agregan como `<img>` dentro de su `ficha__fotos`; aparecen en la ficha y
-  también en `~/proyectos/<proyecto>/fotos/` de la terminal.
+  también en `~/proyectos/<proyecto>/fotos/` de la terminal. Mientras un proyecto
+  no tenga fotos, su ficha no muestra la sección "Fotos".
 - (Opcional) retrato en mayor resolución.
 
 
@@ -130,7 +130,7 @@ en la pantalla de la frase y tiene que quedar ahí.
 matias/
 ├── index.html         ← los textos y las posiciones (en px del Figma)
 ├── estilos.css        ← colores, tipografías y piezas (polaroid, etiqueta, cinta…)
-├── interacciones.js   ← escala cada pantalla y la navegación con el teclado
+├── interacciones.js   ← escala, navegación, animaciones de entrada y las interacciones
 └── imagenes/          ← las 5 fotos y el favicon
 ```
 
@@ -138,23 +138,23 @@ Seis pantallas, cada una es el frame de 1920 × 1200 del Figma escalado a la
 ventana: Portada, Hola soy Matias, Mi camino, Momentos, Lo que me mueve y
 ¿Hablamos?. En el celular cada pantalla pasa a una columna.
 
-Tipografías: Fuzzy Bubbles (títulos y etiquetas), Patrick Hand (lo escrito a
-mano) y Fredoka (rótulos chicos como "MI HISTORIA").
+Tipografía: Jua en todo, como en el Figma (Jua no trae letras con tilde; el
+navegador las toma de la fuente de respaldo, igual que el Figma).
 
 - **Navegación:** flechas, Re Pág / Av Pág, números 1–6, y el círculo de cada
   pantalla lleva a la siguiente.
+- **Movimiento:** al llegar a cada pantalla las piezas entran una detrás de otra
+  (las fotos caen, las tarjetas suben, las etiquetas se despliegan, en "Mi
+  camino" se dibuja la línea). Al terminar, todo queda igual al Figma.
+- **Interacciones:** las fotos y las cartas se enderezan al pasar el mouse;
+  tocar una foto la abre en grande; tocar una etiqueta de valor lleva a su carta
+  en "Lo que me mueve"; cada número de "Mi camino" levanta su nota; tocar la
+  carita tira confeti. Con "reducir movimiento" activado en el sistema, todo
+  queda quieto.
 - **Ubicar algo:** cada elemento tiene en el HTML `--x`, `--y` (esquina de
   arriba a la izquierda), `--w`, `--h` y `--giro` en px del Figma. Lo que está
   adentro de una tarjeta (`en-tarjeta`) se mide desde la tarjeta.
 
-### Contenido pendiente (son los textos de ejemplo del Figma)
+### Contenido pendiente
 
-Todo lo que hay que completar tiene `data-editar` en `index.html`:
-
-- Portada: `[ tu rol · año ]`.
-- Mi historia: quién es, cómo empezó como madrij y qué lo mueve.
-- Foto de "Hola": `[ tu nombre · edad ]`.
-- Mi camino: 4 pasos con año, rol / grupo y qué hizo.
-- Momentos: lugar y año de cada una de las 5 fotos.
-- Lo que me mueve: qué significa cada valor.
-- ¿Hablamos?: email, Instagram, teléfono y otra red (también cambiar los `href`).
+- Foto de "Hola": `[ tu nombre · edad ]` (en el Figma también está sin completar).
