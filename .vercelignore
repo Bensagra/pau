@@ -1,0 +1,5 @@
+# Lo que no se publica en Vercel
+.impeccable
+README.md
+.DS_Store
+**/.DS_Store

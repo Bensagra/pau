@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolios — Benyamin Sagranichne y Matías Ojman</title>
+  <meta name="description" content="Dos portfolios: Benyamin Sagranichne, software developer y builder, y Matías Ojman, madrij.">
+  <meta name="theme-color" content="#171716">
+  <link rel="icon" href="benyamin/imagenes/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=JetBrains+Mono:wght@500&family=Jua&display=swap">
+  <style>
+    /* Portada del repo: elige entre los dos portfolios.
+       Cada mitad usa los colores y la letra de su portfolio. */
+    :root {
+      --negro: #171716;
+      --rojo: #E52421;
+      --rojo-texto: #FF5A50;   /* el rojo de la marca, aclarado para leerse sobre negro */
+      --verde-oscuro: #027025;
+      --beige: #E5D7C9;
+      --blanco: #FFFFFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: flex;
+      min-height: 100svh;
+      background: var(--negro);
+      -webkit-font-smoothing: antialiased;
+    }
+    .portfolio {
+      position: relative;
+      flex: 1 1 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 18px;
+      padding: clamp(28px, 6vw, 88px);
+      overflow: hidden;
+      text-decoration: none;
+      transition: flex-grow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portfolio:hover, .portfolio:focus-visible { flex-grow: 1.35; }
+    .portfolio:focus-visible { outline: 3px solid currentColor; outline-offset: -12px; }
+
+    .portfolio__etiqueta { margin: 0; font-size: clamp(12px, 1.1vw, 14px); letter-spacing: 0.04em; }
+    .portfolio__nombre { margin: 0; line-height: 0.95; font-size: clamp(44px, 7vw, 104px); }
+    .portfolio__rol { margin: 0; max-width: 30ch; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.4; }
+    .portfolio__ir {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-start;
+      margin-top: 10px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-size: 16px;
+    }
+    .portfolio__ir span { transition: translate 0.3s ease; }
+    .portfolio:hover .portfolio__ir span { translate: 4px 0; }
+
+    /* Benyamin: oscuro, rojo, código */
+    .portfolio--benyamin { background: radial-gradient(circle at 80% 20%, rgba(229, 36, 33, 0.28), transparent 55%), var(--negro); color: var(--blanco); font-family: 'Inter', system-ui, sans-serif; }
+    .portfolio--benyamin .portfolio__etiqueta { font-family: 'JetBrains Mono', ui-monospace, monospace; color: var(--rojo-texto); }
+    .portfolio--benyamin .portfolio__nombre { font-weight: 700; letter-spacing: -0.02em; }
+    .portfolio--benyamin .portfolio__rol { color: #B5B5B5; }
+    .portfolio--benyamin .portfolio__ir { background: var(--rojo); color: var(--blanco); font-weight: 700; }
+
+    /* Matías: verde, beige, letra redondeada */
+    .portfolio--matias { background: var(--verde-oscuro); color: var(--blanco); font-family: 'Jua', ui-rounded, system-ui, sans-serif; }
+    .portfolio--matias .portfolio__etiqueta { color: var(--beige); font-size: clamp(14px, 1.3vw, 17px); }
+    .portfolio--matias .portfolio__nombre { rotate: -2deg; transform-origin: left bottom; }
+    .portfolio--matias .portfolio__rol { color: var(--beige); }
+    .portfolio--matias .portfolio__ir { background: var(--beige); color: var(--verde-oscuro); }
+
+    @media (max-width: 760px) {
+      body { flex-direction: column; }
+      .portfolio { min-height: 50svh; }
+      .portfolio:hover, .portfolio:focus-visible { flex-grow: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portfolio, .portfolio__ir span { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="portfolio portfolio--benyamin" href="benyamin/">
+    <p class="portfolio__etiqueta">01 — SOFTWARE DEVELOPER &amp; BUILDER</p>
+    <h1 class="portfolio__nombre">Benyamin<br>Sagranichne</h1>
+    <p class="portfolio__rol">Backend, APIs y LAIKA, un robot Unitree GO2 que conecta software, datos y mundo real.</p>
+    <span class="portfolio__ir">Ver portfolio <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="portfolio portfolio--matias" href="matias/">
+    <p class="portfolio__etiqueta">PORTFOLIO · MADRIJ</p>
+    <h2 class="portfolio__nombre">Matías<br>Ojman</h2>
+    <p class="portfolio__rol">Escuchar · Acompañar · Motivar · Construir juntos. Haciendo un poco más feliz al mundo.</p>
+    <span class="portfolio__ir">Ver portfolio <span aria-hidden="true">→</span></span>
+  </a>
+</body>
+</html>

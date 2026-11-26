@@ -17,12 +17,30 @@ python3 -m http.server 8000
 # o: npx serve .
 ```
 
-y abrir <http://localhost:8000/benyamin/> o <http://localhost:8000/matias/>.
+y abrir <http://localhost:8000/> (portada), <http://localhost:8000/benyamin/> o
+<http://localhost:8000/matias/>.
 
-## Publicar
+## Publicar en Vercel
 
-Cualquier hosting estático sirve. Para publicar sólo un portfolio, apuntá el
-hosting a su carpeta (en Vercel/Netlify: "Root directory" = `benyamin`).
+Es un sitio estático (HTML + CSS + JS): no necesita build ni dependencias.
+
+**Opción 1 — un solo proyecto con los dos portfolios**
+
+- En Vercel: *Add New → Project*, importá el repo y dejá todo como viene
+  (Framework Preset: *Other*, sin Build Command, sin Output Directory).
+- O desde la terminal, en la carpeta del repo: `npx vercel` (vista previa) y
+  `npx vercel --prod` (publicar).
+- Queda así: `/` portada para elegir, `/benyamin/` y `/matias/`.
+
+`vercel.json` agrega la barra final a las direcciones (`/benyamin` →
+`/benyamin/`, necesario porque las rutas de archivos son relativas), cachea las
+imágenes y suma encabezados de seguridad. `.vercelignore` deja afuera los
+archivos internos y `404.html` es la página de error.
+
+**Opción 2 — un proyecto por portfolio (cada uno con su propio dominio)**
+
+Importá el mismo repo dos veces y en *Settings → General → Root Directory*
+elegí `benyamin` en uno y `matias` en el otro.
 
 ## Benyamin
 
